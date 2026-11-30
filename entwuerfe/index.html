@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schulhaus-Rallye: drei Entwürfe</title>
+<style>
+@font-face { font-family: Andika; src: url(fonts/andika-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: Andika; src: url(fonts/andika-700.woff2) format('woff2'); font-weight: 700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e7e2; color: #222; font: 16px/1.45 Andika, system-ui, sans-serif; padding: 32px 24px 48px; }
+header { max-width: 1260px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 26px; }
+header p { margin: 4px 0 0; color: #666; }
+button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; }
+.reihe { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.entwurf { display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; }
+.entwurf h2 { margin: 0; font-size: 20px; }
+.entwurf h2 b { display: inline-block; width: 30px; }
+.entwurf .idee { margin: 0; color: #555; min-height: 4.4em; }
+.rahmen { width: 390px; max-width: 100%; height: 844px; margin: 0 auto; border: 10px solid #1d1d1f; border-radius: 44px; overflow: hidden; background: #fff; }
+.rahmen iframe { width: 100%; height: 100%; border: 0; display: block; }
+.entwurf a { text-align: center; color: #27457f; font-weight: 700; }
+.empfehlung { outline: 3px solid #c23b2a; outline-offset: 10px; border-radius: 4px; }
+.marke { display: inline-block; font-size: 13px; font-weight: 700; color: #c23b2a; margin-left: 8px; }
+@media (max-width: 1240px) { .reihe { grid-template-columns: 1fr; max-width: 420px; } .empfehlung { outline: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Schulhaus-Rallye: drei Entwürfe</h1>
+    <p>Jeder Entwurf ist klickbar. Räume und Aufgaben sind nur Beispiele.</p>
+  </div>
+  <button id="neu">Alle Entwürfe zurücksetzen</button>
+</header>
+<div class="reihe">
+  <section class="entwurf empfehlung">
+    <h2><b>A</b>Stempelpass <span class="marke">Empfehlung</span></h2>
+    <p class="idee">Wie ein Laufzettel aus Papier: An jeder Station kommt ein roter Stempel in den Pass. Ruhig, warm, sofort verständlich. Andika als Schrift.</p>
+    <div class="rahmen"><iframe src="a-stempelpass.html" title="Entwurf A"></iframe></div>
+    <a href="a-stempelpass.html" target="_blank">Einzeln öffnen</a>
+  </section>
+  <section class="entwurf">
+    <h2><b>B</b>Wegweiser</h2>
+    <p class="idee">Wie die Beschilderung in einem Bahnhof: Jede Etage hat eine feste Farbe, Raumnummern als Türschilder. Klar, sachlich, eher für Größere. Archivo als Schrift.</p>
+    <div class="rahmen"><iframe src="b-wegweiser.html" title="Entwurf B"></iframe></div>
+    <a href="b-wegweiser.html" target="_blank">Einzeln öffnen</a>
+  </section>
+  <section class="entwurf">
+    <h2><b>C</b>Schulhaus im Schnitt</h2>
+    <p class="idee">Das Gebäude wie ein Puppenhaus von der Seite: In jedem geschafften Raum geht das Licht an. Verspielt, zeigt gleichzeitig, wo die Räume liegen. Bricolage und Andika.</p>
+    <div class="rahmen"><iframe src="c-schulhaus.html" title="Entwurf C"></iframe></div>
+    <a href="c-schulhaus.html" target="_blank">Einzeln öffnen</a>
+  </section>
+</div>
+<script>
+document.getElementById('neu').addEventListener('click', () => {
+  ['a', 'b', 'c'].forEach(k => localStorage.removeItem('rallye-entwurf-' + k));
+  document.querySelectorAll('iframe').forEach(f => f.contentWindow.location.reload());
+});
+</script>
+</body>
+</html>

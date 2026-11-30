@@ -1,0 +1,8 @@
+Fremde Bausteine in dieser App (alle lokal mitgeliefert, nichts wird von fremden Servern geladen)
+
+qrcode.js: qrcode-generator 1.4.4 von Kazuhiko Arase, MIT-Lizenz (https://github.com/kazuhikoarase/qrcode-generator). Zeichnet die QR-Codes auf der Druckseite.
+jsQR.js: jsQR 1.4.0 von Cosmo Wolfe und Jefff Nelson, Apache-Lizenz 2.0, siehe JSQR-LICENSE.txt (https://github.com/cozmo/jsQR, unverändert). Liest die QR-Codes mit der Kamera.
+../fonts/andika-400.woff2, andika-700.woff2: Andika (SIL International), SIL Open Font License 1.1 (gleicher Lizenztext wie fonts/ARCHIVO-OFL.txt).
+../fonts/archivo.woff2: Archivo (Omnibus-Type), SIL Open Font License 1.1, siehe fonts/ARCHIVO-OFL.txt.
+
+Beide Bibliotheken und Archivo stammen aus dem Unterrichtsplaner (lib/).

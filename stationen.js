@@ -1,0 +1,42 @@
+/*
+  Inhalt der Rallye. Nur diese Datei ändern, wenn sich Stationen ändern.
+
+  id      neue id = neuer, leerer Stempelpass auf allen Handys (z. B. jedes Jahr neu)
+  code    4 Zeichen, steht im QR-Code und groß auf dem Plakat zum Eintippen.
+          Nur Großbuchstaben und Ziffern ohne 0, O, 1, I, L (verwechselbar). Nach dem Drucken nicht mehr ändern.
+  typ     'frage' (antworten + richtig = Nummer der richtigen Antwort, ab 0),
+          'wort'  (loesung = Lösungswort, Groß/klein und Leerzeichen egal),
+          'foto'  (jedes Foto zählt, es bleibt auf dem Handy)
+  etage   'EG', '1. OG', '2. OG' oder 'Halle'
+
+  Nach jeder Änderung: npm run check (prüft alles) und npm run bump (neue Version).
+  Die Stationen unten sind Beispiele, bis die echte Liste da ist.
+*/
+window.RALLYE = {
+  id: 'tdot-beispiel',
+  titel: 'Schulhaus-Rallye',
+  schule: 'Sekundarschule Möser',
+  stempelRing: 'SEK MÖSER',   // unterer Text im Stempelring, kurz halten
+  stationen: [
+    { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: 'EG', raum: '012', typ: 'wort', loesung: 'Takt',
+      text: 'Trommel mit auf der Cajón. Danach verrät dir die Lehrkraft ein Lösungswort.' },
+    { id: 'bibliothek', code: 'B7RS', name: 'Bibliothek', kurz: 'Bibliothek', etage: 'EG', raum: '020', typ: 'frage',
+      text: 'Auf dem Lesetisch liegt ein Buch mit rotem Punkt. Um welches Tier geht es darin?',
+      antworten: ['Fuchs', 'Eule', 'Wal'], richtig: 1 },
+    { id: 'mensa', code: 'F3WN', name: 'Mensa', kurz: 'Mensa', etage: 'EG', raum: '030', typ: 'foto',
+      text: 'Mach ein Foto von dir oder deiner Familie an der Fotowand.' },
+    { id: 'bio', code: 'Z8HM', name: 'Biologie', kurz: 'Biologie', etage: '1. OG', raum: '104', typ: 'frage',
+      text: 'Schau durch das Mikroskop. Was liegt darunter?',
+      antworten: ['Zwiebelhaut', 'Fliegenflügel', 'Sandkorn'], richtig: 1 },
+    { id: 'kunst', code: 'K6PV', name: 'Kunstraum', kurz: 'Kunst', etage: '1. OG', raum: '112', typ: 'foto',
+      text: 'Such dir in der Ausstellung dein Lieblingsbild aus und fotografiere es.' },
+    { id: 'chemie', code: 'C9XE', name: 'Chemie', kurz: 'Chemie', etage: '2. OG', raum: '201', typ: 'frage',
+      text: 'Sieh dir den Versuch an. Welche Farbe hat die Flüssigkeit am Ende?',
+      antworten: ['Blau', 'Rot', 'Grün'], richtig: 1 },
+    { id: 'computer', code: 'R2DQ', name: 'Computerraum', kurz: 'Computer', etage: '2. OG', raum: '207', typ: 'wort', loesung: 'Robo',
+      text: 'Steuere den kleinen Roboter durch das Labyrinth. Am Ziel steht das Lösungswort.' },
+    { id: 'sport', code: 'S5JU', name: 'Sporthalle', kurz: 'Sport', etage: 'Halle', raum: '', typ: 'frage',
+      text: 'Wie viele Basketballkörbe hängen in der Halle?',
+      antworten: ['2', '4', '6'], richtig: 2 },
+  ],
+};

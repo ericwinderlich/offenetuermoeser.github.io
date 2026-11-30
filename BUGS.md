@@ -1,0 +1,28 @@
+# Wünsche und Fehler
+
+Ein Block = eine Sitzung. Neue Wünsche unten als neuer Block anhängen. Erledigtes abhaken, nicht löschen.
+Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Alltag), **klein** (Aussehen, Text).
+
+## Block A: Konzept und Gestaltung
+
+- [x] A1 Grundentscheidungen geklärt (du, freie Reihenfolge, QR plus Aufgabe vor Ort, keine Daten raus, Inhalte in Datei)
+- [x] A2 Drei Gestaltungsentwürfe als klickbare Skizzen (`entwuerfe/`)
+- [x] A3 Eric wählt Entwurf: A Stempelpass
+- [ ] A4 Von Eric: Datum, Stationsliste (Raum und was dort passiert), Gebäudeplan (Foto vom Fluchtwegeplan reicht)
+
+## Block B: App bauen (nach Wahl des Entwurfs)
+
+- [x] B1 Grundgerüst aus Vorlage, PWA mit Offline-Cache (offline getestet: Server aus, App und Stations-Link öffnen sich)
+- [x] B2 QR-Scanner in der App (Kamera, lokale Bibliothek) und Stations-Links für die normale Handykamera, dazu Code eintippen
+- [x] B3 Aufgabentypen: Auswahlfrage, Lösungswort, Foto
+- [x] B4 Abschluss-Bildschirm für den Infostand
+- [x] B5 Druckseite für die QR-Plakate der Stationen und den Start-Code am Eingang (alle Codes mit jsQR gegengelesen)
+- [x] B6 Papierversion für Besucher ohne Handy
+
+## Block C: Echte Inhalte und Test auf echten Geräten
+
+- [ ] C1 (wichtig) Echte Stationsliste, Räume und Aufgaben in `stationen.js`, neue `id` (z. B. `tdot-2027`)
+- [ ] C2 (wichtig) Kamera-Scanner auf echtem iPhone und Android testen. Geht nur über HTTPS, also erst nach dem Hochladen (GitHub Pages) oder mit lokalem HTTPS
+- [ ] C3 (wichtig) Online stellen (GitHub Pages), dann Druckseite von dort öffnen und Plakate drucken
+- [ ] C4 (klein) Idee: Stempel beim „Foto behalten“ ins Foto einbrennen, als Andenken
+- [ ] C5 (klein) Idee: Gebäudeplan aus Entwurf C als zweite Ansicht „Wo ist was?“

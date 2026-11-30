@@ -1,0 +1,78 @@
+/*
+  Reine Logik ohne Bildschirm: Codes lesen, Antworten vergleichen, gespeicherte Daten prüfen.
+  Läuft im Browser (window.Logik) und in den Tests (require).
+*/
+(function (wurzel) {
+  const DATEN_VERSION = 1;
+  const CODE_ZEICHEN = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+  // Groß/klein, Leerzeichen und Umlaut-Schreibweisen sind egal
+  function normWort(t) {
+    return String(t || '').toUpperCase()
+      .replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/ß/g, 'SS')
+      .replace(/[^A-Z0-9]/g, '');
+  }
+
+  // Aus gescanntem Text oder getipptem Code den Stationscode holen.
+  // Erlaubt: ganze Adresse mit #s=CODE, ?s=CODE oder nur CODE (auch klein oder mit Leerzeichen).
+  function leseCode(text) {
+    let t = String(text || '').trim();
+    const m = t.match(/[#?&]s=([A-Za-z0-9 ]+)/);
+    if (m) t = m[1];
+    else if (/^https?:\/\//i.test(t)) return null;   // fremde Adresse ohne Station
+    t = t.toUpperCase().replace(/\s+/g, '');
+    return /^[A-Z0-9]{4}$/.test(t) ? t : null;
+  }
+
+  function stationZuCode(rallye, code) {
+    if (!code) return null;
+    return rallye.stationen.find(s => s.code === code) || null;
+  }
+
+  function richtig(station, antwort) {
+    if (station.typ === 'frage') return Number(antwort) === station.richtig;
+    if (station.typ === 'wort') return normWort(antwort) !== '' && normWort(antwort) === normWort(station.loesung);
+    if (station.typ === 'foto') return true;
+    return false;
+  }
+
+  function leereDaten() {
+    return { version: DATEN_VERSION, gestartet: false, erledigt: [], fertigUm: null };
+  }
+
+  // Bringt Daten jeder älteren Version auf den aktuellen Stand. Darf beliebig oft laufen.
+  // Unbekannte Stationen (aus einer alten Liste) fliegen raus, doppelte auch.
+  function migriere(d, rallye) {
+    if (!d || typeof d !== 'object') return leereDaten();
+    const ids = new Set(rallye.stationen.map(s => s.id));
+    const erledigt = Array.isArray(d.erledigt) ? d.erledigt.filter(id => ids.has(id)) : [];
+    return {
+      version: DATEN_VERSION,
+      gestartet: !!d.gestartet || erledigt.length > 0,
+      erledigt: [...new Set(erledigt)],
+      fertigUm: typeof d.fertigUm === 'number' ? d.fertigUm : null,
+    };
+  }
+
+  function istFertig(daten, rallye) {
+    return rallye.stationen.every(s => daten.erledigt.includes(s.id));
+  }
+
+  // Ort einer Station für Pass und Plakat
+  function ort(s) {
+    if (s.etage === 'Halle') return 'Sporthalle';
+    return s.raum ? `${s.etage} · Raum ${s.raum}` : s.etage;
+  }
+
+  // Ein ganzer Satz, wo die Station ist (Hinweis beim Antippen im Pass)
+  const ETAGE_LANG = { 'EG': 'Erdgeschoss', '1. OG': '1. Obergeschoss', '2. OG': '2. Obergeschoss', '3. OG': '3. Obergeschoss' };
+  function wo(s) {
+    if (s.etage === 'Halle') return `${s.name}: Der Code hängt in der Sporthalle.`;
+    const etage = ETAGE_LANG[s.etage] || s.etage;
+    return s.raum ? `${s.name} findest du im ${etage}, Raum ${s.raum}.` : `${s.name} findest du im ${etage}.`;
+  }
+
+  const Logik = { DATEN_VERSION, CODE_ZEICHEN, normWort, leseCode, stationZuCode, richtig, leereDaten, migriere, istFertig, ort, wo };
+  if (typeof module === 'object' && module.exports) module.exports = Logik;
+  else wurzel.Logik = Logik;
+})(typeof window !== 'undefined' ? window : globalThis);
