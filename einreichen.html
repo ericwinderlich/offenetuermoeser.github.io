@@ -2,15 +2,17 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Station einreichen: Schulhaus-Rallye</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3ecdf">
-<link rel="icon" href="icon.svg?v=14" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="icon" href="icon.svg?v=15" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
 /* Seite für Lehrkräfte: Formular links, Handy-Vorschau rechts (auf dem Handy darunter) */
-body { min-height: 100dvh; }
+/* Normale Webseite, kein App-Verhalten: frei scrollen und zoomen (Formular für Lehrkräfte, auch in eingebauten Browsern anderer Apps) */
+html { height: auto; overscroll-behavior: auto; touch-action: auto; }
+body { min-height: 0; overflow-x: visible; }
 [hidden] { display: none !important; }
 .seite { max-width: 1080px; margin: 0 auto; padding: max(var(--abstand-5), env(safe-area-inset-top)) var(--abstand-4) max(var(--abstand-6), env(safe-area-inset-bottom)); }
 .kopfzeile { display: grid; gap: var(--abstand-2); margin-bottom: var(--abstand-5); }
@@ -215,10 +217,9 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
 
 <div id="hinweis" class="hinweis" role="status" aria-live="polite"></div>
 
-<script src="ruhig.js?v=14"></script>
-<script src="stationen.js?v=14"></script>
-<script src="logik.js?v=14"></script>
-<script src="stempel.js?v=14"></script>
+<script src="stationen.js?v=15"></script>
+<script src="logik.js?v=15"></script>
+<script src="stempel.js?v=15"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik;
