@@ -38,5 +38,9 @@ window.RALLYE = {
     { id: 'sport', code: 'S5JU', name: 'Sporthalle', kurz: 'Sport', etage: 'Halle', raum: '', typ: 'frage',
       text: 'Wie viele Basketballkörbe hängen in der Halle?',
       antworten: ['2', '4', '6'], richtig: 2 },
+    // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
+    { id: 'lehrerzimmer', code: 'T3PZ', name: 'Lehrerzimmer', kurz: 'Kollegium', etage: 'EG', raum: '', typ: 'frage',
+      text: 'Wo bist du gerade?',
+      antworten: ['In der Dienstberatung', 'Im Urlaub', 'Auf dem Mond'], richtig: 0 },
   ],
 };
