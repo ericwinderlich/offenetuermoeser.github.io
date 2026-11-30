@@ -1,13 +1,13 @@
 /*
   Service Worker: Beim ersten Öffnen wird die ganze Rallye in den Speicher geladen, danach läuft sie ohne Internet.
-  Seite zuerst vom Server (nach 3 s oder offline aus dem Cache), alle anderen Dateien aus dem Cache.
+  App-Seite zuerst vom Server (nach 3 s oder offline aus dem Cache, falls dort schon da), andere Seiten aus dem Netz, Dateien aus dem Cache.
   CACHE und ?v=N erhöht scripts/bump.js (npm run bump).
 */
-const CACHE = 'rallye-v15';
+const CACHE = 'rallye-v16';
 const DATEIEN = [
   './', 'index.html',
-  'style.css?v=15', 'ruhig.js?v=15', 'stationen.js?v=15', 'logik.js?v=15', 'stempel.js?v=15', 'scanner.js?v=15', 'app.js?v=15',
-  'lib/jsQR.js?v=15', 'manifest.json?v=15', 'icon.svg?v=15', 'icon-180.png?v=15',
+  'style.css?v=16', 'ruhig.js?v=16', 'stationen.js?v=16', 'logik.js?v=16', 'stempel.js?v=16', 'scanner.js?v=16', 'app.js?v=16',
+  'lib/jsQR.js?v=16', 'manifest.json?v=16', 'icon.svg?v=16', 'icon-180.png?v=16',
   'fonts/andika-400.woff2', 'fonts/andika-700.woff2', 'fonts/archivo.woff2',
 ];
 
@@ -30,17 +30,23 @@ self.addEventListener('fetch', e => {
 
   if (anfrage.mode === 'navigate') {
     const istApp = /\/(index\.html)?$/.test(url.pathname);
+    // Andere Seiten (Einreichen, Drucken) ganz normal aus dem Netz, nur offline aus dem Cache
+    if (!istApp) {
+      e.respondWith(fetch(anfrage, { cache: 'no-cache' }).catch(async () => (await caches.match(anfrage)) || Response.error()));
+      return;
+    }
+    // App: frisch vom Server (nie aus dem Browser-Zwischenspeicher, sonst bleibt eine alte Version hängen).
+    // Dauert das länger als 3 s und die App liegt schon im Cache, sofort die gespeicherte nehmen.
+    // Liegt noch nichts im Cache, weiter auf das Netz warten. Nie einen Fehler zeigen, nur weil das Netz langsam ist.
     e.respondWith((async () => {
-      try {
-        const antwort = await Promise.race([
-          fetch(anfrage, { cache: 'no-cache' }),   // nie die Seite aus dem Browser-Zwischenspeicher, sonst bleibt eine alte Version hängen
-          new Promise((_, nein) => setTimeout(() => nein(new Error('langsam')), 3000)),
-        ]);
-        if (istApp && antwort.ok) (await caches.open(CACHE)).put('index.html', antwort.clone());
+      const netz = fetch(anfrage, { cache: 'no-cache' }).then(async antwort => {
+        if (antwort.ok) (await caches.open(CACHE)).put('index.html', antwort.clone());
         return antwort;
-      } catch {
-        return (istApp ? await caches.match('index.html') : await caches.match(anfrage)) || Response.error();
-      }
+      });
+      const gespeichert = await caches.match('index.html');
+      if (!gespeichert) return netz;
+      const langsam = new Promise(ja => setTimeout(() => ja(gespeichert), 3000));
+      return Promise.race([netz.catch(() => gespeichert), langsam]);
     })());
     return;
   }
