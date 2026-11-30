@@ -86,7 +86,7 @@ button, .knopf {
 .ring::before { content: ""; position: absolute; inset: 4px; border: 2px dashed var(--linie); border-radius: 50%; }
 .ring .stempel { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--stempel); }
 .ring span { font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 700; font-size: 20px; color: var(--linie); }
-.feld-name { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.feld-name { font-weight: 700; line-height: 1.2; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
 .feld-ort { font-size: 14px; color: var(--leise); }
 .feld.gewaehlt .ring::before { border-color: var(--tinte); }
 
@@ -129,7 +129,7 @@ button, .knopf {
 }
 .a-kopf { text-align: center; padding-bottom: var(--abstand-4); border-bottom: 1px dashed var(--linie); }
 .a-ort { font-size: 14px; color: var(--leise); letter-spacing: .06em; }
-.a-name { font-size: 28px; line-height: 1.15; overflow-wrap: anywhere; }
+.a-name { font-size: 28px; line-height: 1.15; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
 .a-text { font-size: 18px; }
 .a-antworten { display: grid; gap: var(--abstand-3); }
 .antwort { font-size: 18px; padding: var(--abstand-2) var(--abstand-4); line-height: 1.25; }

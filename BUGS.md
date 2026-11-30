@@ -23,6 +23,14 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 
 - [ ] C1 (wichtig) Echte Stationsliste, Räume und Aufgaben in `stationen.js`, neue `id` (z. B. `tdot-2027`)
 - [ ] C2 (wichtig) Kamera-Scanner auf echtem iPhone und Android testen. Geht nur über HTTPS, also erst nach dem Hochladen (GitHub Pages) oder mit lokalem HTTPS
-- [ ] C3 (wichtig) Online stellen (GitHub Pages), dann Druckseite von dort öffnen und Plakate drucken
+- [x] C3a Online gestellt (GitHub Pages), Probestation Lehrerzimmer für die Dienstberatung
+- [ ] C3b (wichtig) Plakate erst drucken, wenn die echten Stationen drin sind und die Adresse feststeht (Repo-Name entscheidet über die Adresse)
 - [ ] C4 (klein) Idee: Stempel beim „Foto behalten“ ins Foto einbrennen, als Andenken
 - [ ] C5 (klein) Idee: Gebäudeplan aus Entwurf C als zweite Ansicht „Wo ist was?“
+
+## Block D: Stationen von den Lehrkräften
+
+- [x] D1 Einreich-Seite mit Vorschau, Hinweisen und Mail-Knopf (`einreichen.html`)
+- [x] D2 Einlese-Programm für eingegangene Mails (`scripts/einlesen.js`)
+- [ ] D3 (wichtig) Nachricht an das Kollegium mit Link und Abgabetermin (Termin fehlt noch)
+- [ ] D4 (wichtig) Eingegangene Stationen einlesen, prüfen (doppelte Räume, Aufgaben), Probestation entfernen, neue `id`

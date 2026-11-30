@@ -23,7 +23,9 @@ Ablauf: QR-Code am Eingang öffnet die Rallye, alles wird beim ersten Öffnen ge
 
 ## Architektur
 
-Reines HTML, CSS und JavaScript ohne Build, als PWA (soll auf GitHub Pages). Kein Server, keine Konten.
+Reines HTML, CSS und JavaScript ohne Build, als PWA. Kein Server, keine Konten.
+
+**Online:** https://ericwinderlich.github.io/offenetuermoeser.github.io/ (öffentliches Repo `ericwinderlich/offenetuermoeser.github.io`, GitHub Pages aus `main`, lokal Zweig `app-stempelpass` → `git push origin app-stempelpass:main`). Commits nur mit der anonymen GitHub-Adresse `107134242+ericwinderlich@users.noreply.github.com` (in `.git/config` gesetzt), nie mit der privaten.
 
 | Datei | Inhalt |
 |---|---|
@@ -32,6 +34,8 @@ Reines HTML, CSS und JavaScript ohne Build, als PWA (soll auf GitHub Pages). Kei
 | `app.js` | Bildschirme: Start, Stempelpass, Scannen, Aufgabe, Ziel, Info-Blatt |
 | `scanner.js` | Kamera + jsQR (Baustein aus dem Unterrichtsplaner), lädt `lib/jsQR.js` erst beim ersten Scannen |
 | `stempel.js` | Der rote Stempel als SVG (App und Druckseite) |
+| `einreichen.html` | Formular für Lehrkräfte: Station und Aufgabe eintragen, Live-Vorschau im App-Look, Hinweise zu guten Aufgaben, „Per Mail abschicken“ (mailto) oder „Text kopieren“. Entwurf bleibt im localStorage des Geräts |
+| `scripts/einlesen.js` | `node scripts/einlesen.js <datei>`: liest alle Zeilen `RALLYE-STATION {…}` aus eingefügten Mails, vergibt id und Code, gibt Einträge für `stationen.js` aus |
 | `druck.html` | Druckvorlagen: Startplakat, ein Plakat pro Station (QR + Code zum Eintippen), Papierpass (2 pro A4) |
 | `sw.js` | Offline: lädt beim ersten Öffnen alles in den Cache. Startseite network-first mit `cache: 'no-cache'` |
 | `entwuerfe/` | Die drei Gestaltungsentwürfe vom Anfang (A wurde gewählt). Gehören nicht zur App |
@@ -68,3 +72,8 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 15. Jede Station hat zusätzlich zum QR-Code einen Code zum Eintippen (4 Zeichen ohne 0, O, 1, I, L). Codes nach dem Drucken nie mehr ändern.
 16. Fotos werden nirgends gespeichert. „Foto behalten“ teilt das Bild ins Fotoalbum (Teilen-Menü) bzw. lädt es herunter.
 17. Löschen des Passes nur im Info-Blatt mit zweitem Tippen zur Bestätigung.
+18. Stationen reichen **alle Lehrkräfte** selbst über `einreichen.html` ein (keine Bearbeiten-Seite, nur Einreichen; eingetragen wird weiter von Claude in `stationen.js`, Regel 9 gilt).
+19. Einreichungen gehen per Mail an Erics Gmail-Adresse. Sie steht im Quelltext nur rückwärts zerlegt (gegen Adress-Sammler), nie im Klartext und nie in Commits.
+20. Einreich-Seite spricht neutral (keine Anrede), Überschriften sind Wörter, keine Fragen.
+21. Probestation „Lehrerzimmer“ (Code T3PZ) nur für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
+22. Lange Namen werden mit deutscher Silbentrennung umbrochen (`hyphens: auto`), nie mitten im Wort ohne Strich.

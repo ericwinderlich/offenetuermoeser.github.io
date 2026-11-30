@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Station einreichen: Schulhaus-Rallye</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="icon" href="icon.svg?v=13" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=13">
+<style>
+/* Seite für Lehrkräfte: Formular links, Handy-Vorschau rechts (auf dem Handy darunter) */
+body { min-height: 100dvh; }
+[hidden] { display: none !important; }
+.seite { max-width: 1080px; margin: 0 auto; padding: max(var(--abstand-5), env(safe-area-inset-top)) var(--abstand-4) max(var(--abstand-6), env(safe-area-inset-bottom)); }
+.kopfzeile { display: grid; gap: var(--abstand-2); margin-bottom: var(--abstand-5); }
+.kopfzeile .schule { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
+.kopfzeile h1 { font-size: 32px; line-height: 1.15; }
+.kopfzeile p { max-width: 62ch; }
+.kopfzeile a { color: var(--blau); font-weight: 700; }
+.spalten { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--abstand-6); align-items: start; }
+@media (max-width: 900px) { .spalten { grid-template-columns: minmax(0, 1fr); } }
+
+.formular { display: grid; gap: var(--abstand-5); }
+.block { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: var(--abstand-5) var(--abstand-4); display: grid; gap: var(--abstand-4); }
+.block h2 { font-size: 20px; }
+.feld-gruppe { display: grid; gap: var(--abstand-1); }
+.feld-gruppe > label, .feld-gruppe > .beschriftung { font-weight: 700; }
+.feld-gruppe small { color: var(--leise); font-size: 14px; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: var(--abstand-3); }
+@media (max-width: 480px) { .zwei { grid-template-columns: 1fr; } }
+.eingabe, select.eingabe, textarea.eingabe {
+  width: 100%; min-height: 48px; padding: var(--abstand-2) var(--abstand-3); font: inherit; font-size: 17px;
+  border: 2px solid var(--linie); border-radius: var(--radius); background: #fff; color: var(--tinte);
+}
+.eingabe:focus { border-color: var(--tinte); }
+textarea.eingabe { min-height: 96px; resize: vertical; line-height: 1.4; }
+select.eingabe { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--tinte) 50%), linear-gradient(135deg, var(--tinte) 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+
+/* Auswahl als gleich große Kacheln */
+.wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--abstand-2); }
+.wahl.zwei-wahl { grid-template-columns: repeat(2, 1fr); }
+.wahl label { position: relative; }
+.wahl input { position: absolute; opacity: 0; pointer-events: none; }
+.wahl span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  min-height: 64px; height: 100%; padding: var(--abstand-2); border: 2px solid var(--linie); border-radius: var(--radius); background: #fff; cursor: pointer; font-weight: 700; line-height: 1.2;
+}
+.wahl span small { font-weight: 400; color: var(--leise); font-size: 13px; }
+.wahl input:checked + span { border-color: var(--tinte); background: var(--tinte); color: var(--karte); }
+.wahl input:checked + span small { color: #d9cdb8; }
+.wahl input:focus-visible + span { outline: 3px solid var(--blau); outline-offset: 2px; }
+@media (max-width: 480px) { .wahl { grid-template-columns: 1fr; } .wahl span { min-height: 52px; } }
+
+/* Antworten mit „richtig“-Knopf davor */
+.antwort-zeile { display: grid; grid-template-columns: auto 1fr; gap: var(--abstand-2); align-items: center; }
+.richtig-wahl { position: relative; }
+.richtig-wahl input { position: absolute; opacity: 0; pointer-events: none; }
+.richtig-wahl span { display: flex; align-items: center; justify-content: center; width: 96px; min-height: 48px; border: 2px solid var(--linie); border-radius: var(--radius); background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--leise); }
+.richtig-wahl input:checked + span { border-color: var(--tinte); background: var(--tinte); color: var(--karte); }
+.richtig-wahl input:focus-visible + span { outline: 3px solid var(--blau); outline-offset: 2px; }
+
+/* Hinweise zur Aufgabe */
+.tipps { display: grid; gap: var(--abstand-2); margin: 0; padding: 0; list-style: none; }
+.tipps li { font-size: 15px; color: var(--leise); padding-left: var(--abstand-4); position: relative; }
+.tipps li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--linie); }
+.pruefung { display: grid; gap: var(--abstand-1); }
+.pruefung p { font-size: 15px; font-weight: 700; color: var(--stempel); }
+.pruefung:empty { display: none; }
+
+/* Abschicken */
+.abschluss { display: grid; gap: var(--abstand-3); }
+.abschluss .haupt { font-size: 18px; }
+.abschluss .zweit { width: 100%; }
+.abschluss .textknopf { justify-self: center; }
+.abschluss .klein { font-size: 14px; color: var(--leise); text-align: center; }
+.fehlt { color: var(--stempel); font-weight: 700; text-align: center; }
+.fehlt:empty { display: none; }
+
+/* Handy-Vorschau */
+.vorschau { position: sticky; top: var(--abstand-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-2); justify-items: center; }
+.vorschau-titel { font-size: 14px; color: var(--leise); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.handy { width: 360px; max-width: 100%; height: min(680px, calc(100dvh - 130px)); min-height: 440px; border: 10px solid var(--tinte); border-radius: 40px; background: var(--papier); overflow: hidden; display: flex; flex-direction: column; }
+.handy-innen { flex: 1; overflow: auto; overscroll-behavior: contain; padding-top: var(--abstand-4); }
+.handy .karte { margin: 0 var(--abstand-3) var(--abstand-4); }
+.handy .a-lohn .ring { width: 120px; height: 120px; }
+.vorschau-umschalter { display: grid; grid-template-columns: 1fr 1fr; gap: var(--abstand-2); width: 360px; max-width: 100%; }
+.vorschau-umschalter button { min-height: 44px; font-size: 15px; }
+.vorschau-umschalter button[aria-pressed="true"] { background: var(--tinte); color: var(--karte); }
+@media (max-width: 900px) { .vorschau { position: static; } .handy { height: 600px; } }
+
+.gesendet { text-align: center; }
+.gesendet .ring { width: 150px; height: 150px; margin: 0 auto var(--abstand-3); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="tinte"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.75" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</svg>
+
+<div class="seite">
+  <header class="kopfzeile">
+    <div class="schule" data-schule></div>
+    <h1>Station für die Rallye einreichen</h1>
+    <p>Am Tag der offenen Tür laufen die Besucher mit dem Handy durchs Schulhaus und sammeln an jeder Station einen Stempel. Hier eine Station eintragen. Rechts ist zu sehen, wie sie auf dem Handy aussieht. <a href="./" target="_blank">Rallye ausprobieren</a></p>
+  </header>
+
+  <div class="spalten">
+    <form class="formular" id="formular" autocomplete="off" novalidate>
+      <section class="block">
+        <h2>Ort</h2>
+        <div class="feld-gruppe">
+          <label for="f-name">Name der Station</label>
+          <input class="eingabe" id="f-name" name="name" maxlength="40" placeholder="z. B. Biologie, Musikraum, Bibliothek">
+        </div>
+        <div class="zwei">
+          <div class="feld-gruppe">
+            <label for="f-etage">Etage</label>
+            <select class="eingabe" id="f-etage" name="etage">
+              <option value="">Bitte wählen</option>
+              <option value="EG">Erdgeschoss</option>
+              <option value="1. OG">1. Obergeschoss</option>
+              <option value="2. OG">2. Obergeschoss</option>
+              <option value="3. OG">3. Obergeschoss</option>
+              <option value="Halle">Sporthalle</option>
+            </select>
+          </div>
+          <div class="feld-gruppe">
+            <label for="f-raum">Raumnummer</label>
+            <input class="eingabe" id="f-raum" name="raum" maxlength="12" placeholder="z. B. 104" inputmode="text">
+          </div>
+        </div>
+        <div class="feld-gruppe">
+          <label for="f-kurz">Wort im Stempel</label>
+          <input class="eingabe" id="f-kurz" name="kurz" maxlength="12" placeholder="höchstens 12 Zeichen">
+          <small>Wird aus dem Namen vorgeschlagen, wenn er kurz genug ist.</small>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Aufgabe</h2>
+        <div class="feld-gruppe">
+          <span class="beschriftung">Art der Aufgabe</span>
+          <div class="wahl" role="radiogroup">
+            <label><input type="radio" name="typ" value="frage" checked><span>Auswahlfrage<small>3 Antworten, eine stimmt</small></span></label>
+            <label><input type="radio" name="typ" value="wort"><span>Lösungswort<small>wird vor Ort verraten</small></span></label>
+            <label><input type="radio" name="typ" value="foto"><span>Foto<small>jedes Foto zählt</small></span></label>
+          </div>
+        </div>
+        <div class="feld-gruppe">
+          <label for="f-text">Aufgabentext</label>
+          <textarea class="eingabe" id="f-text" name="text" maxlength="300" placeholder="z. B. Schau durch das Mikroskop. Was liegt darunter?"></textarea>
+        </div>
+        <div class="feld-gruppe" data-nur="frage">
+          <span class="beschriftung">Antworten</span>
+          <div class="antwort-zeile"><label class="richtig-wahl"><input type="radio" name="richtig" value="0" checked><span>richtig</span></label><input class="eingabe" name="a0" maxlength="40" placeholder="Antwort 1" aria-label="Antwort 1"></div>
+          <div class="antwort-zeile"><label class="richtig-wahl"><input type="radio" name="richtig" value="1"><span>richtig</span></label><input class="eingabe" name="a1" maxlength="40" placeholder="Antwort 2" aria-label="Antwort 2"></div>
+          <div class="antwort-zeile"><label class="richtig-wahl"><input type="radio" name="richtig" value="2"><span>richtig</span></label><input class="eingabe" name="a2" maxlength="40" placeholder="Antwort 3" aria-label="Antwort 3"></div>
+          <small>Die Reihenfolge wird in der App nicht gemischt. Die richtige Antwort also nicht immer an dieselbe Stelle setzen.</small>
+        </div>
+        <div class="feld-gruppe" data-nur="wort" hidden>
+          <label for="f-loesung">Lösungswort</label>
+          <input class="eingabe" id="f-loesung" name="loesung" maxlength="30" placeholder="z. B. Takt" autocorrect="off" spellcheck="false">
+          <small>Groß- und Kleinschreibung ist egal. Am besten ein einzelnes, leicht zu schreibendes Wort.</small>
+        </div>
+        <ul class="tipps">
+          <li>Die Antwort soll man nur im Raum finden können, nicht durch Raten.</li>
+          <li>Kurz und einfach schreiben. Es lesen Kinder der 4. Klasse.</li>
+          <li>Eine Station dauert höchstens 3 bis 4 Minuten, es kommen mehrere hundert Besucher.</li>
+        </ul>
+        <div class="pruefung" id="pruefung" aria-live="polite"></div>
+      </section>
+
+      <section class="block">
+        <h2>Betreuung</h2>
+        <div class="feld-gruppe">
+          <span class="beschriftung">Station besetzt</span>
+          <div class="wahl zwei-wahl" role="radiogroup">
+            <label><input type="radio" name="besetzt" value="ja" checked><span>Ja<small>jemand ist die ganze Zeit da</small></span></label>
+            <label><input type="radio" name="besetzt" value="nein"><span>Nein<small>Aufgabe klappt allein</small></span></label>
+          </div>
+        </div>
+        <div class="feld-gruppe">
+          <label for="f-von">Name für Rückfragen</label>
+          <input class="eingabe" id="f-von" name="von" maxlength="60" placeholder="z. B. Frau Müller">
+          <small>Erscheint nicht in der App.</small>
+        </div>
+        <div class="feld-gruppe">
+          <label for="f-notiz">Bemerkung (freiwillig)</label>
+          <textarea class="eingabe" id="f-notiz" name="notiz" maxlength="400" placeholder="z. B. Station nur bis 12 Uhr, Material wird noch gebraucht"></textarea>
+        </div>
+      </section>
+
+      <section class="abschluss">
+        <p class="fehlt" id="fehlt" aria-live="polite"></p>
+        <button type="submit" class="haupt">Per Mail abschicken</button>
+        <button type="button" class="zweit" id="kopieren">Text kopieren</button>
+        <button type="button" class="textknopf" id="neu" hidden>Weitere Station eintragen</button>
+        <p class="klein">Geht an <span id="adresse"></span>. Klappt die Mail nicht, den Text kopieren und per Schulmanager oder Mail schicken. Die Eingaben bleiben auf diesem Gerät gespeichert, bis die Station abgeschickt ist.</p>
+      </section>
+    </form>
+
+    <aside class="vorschau" aria-label="Vorschau auf dem Handy">
+      <div class="vorschau-titel">So sieht es auf dem Handy aus</div>
+      <div class="handy"><div class="handy-innen"><div class="karte" id="vorschau"></div></div></div>
+      <div class="vorschau-umschalter">
+        <button type="button" data-ansicht="aufgabe" aria-pressed="true">Aufgabe</button>
+        <button type="button" data-ansicht="stempel" aria-pressed="false">Mit Stempel</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="hinweis" class="hinweis" role="status" aria-live="polite"></div>
+
+<script src="ruhig.js?v=13"></script>
+<script src="stationen.js?v=13"></script>
+<script src="logik.js?v=13"></script>
+<script src="stempel.js?v=13"></script>
+<script>
+(function () {
+  const R = window.RALLYE, L = window.Logik;
+  const form = document.getElementById('formular');
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ENTWURF = 'rallye-einreichen-entwurf';
+  // Adresse zusammengesetzt, damit Programme, die Seiten nach Mail-Adressen absuchen, sie nicht finden
+  const ADRESSE = ['hcilredniwcire', 'moc.liamg'].map(t => [...t].reverse().join('')).join('@');
+  let ansicht = 'aufgabe';
+  let kurzVonHand = false;
+
+  document.querySelectorAll('[data-schule]').forEach(e => { e.textContent = R.schule; });
+  $('#adresse').textContent = ADRESSE;
+
+  // ---------- Daten aus dem Formular ----------
+  function lesen() {
+    const f = new FormData(form);
+    const g = n => String(f.get(n) || '').trim();
+    return {
+      name: g('name'), etage: g('etage'), raum: g('raum'), kurz: g('kurz'),
+      typ: g('typ') || 'frage', text: g('text'),
+      antworten: [g('a0'), g('a1'), g('a2')], richtig: Number(g('richtig') || 0),
+      loesung: g('loesung'), besetzt: g('besetzt') === 'ja', von: g('von'), notiz: g('notiz'),
+    };
+  }
+  // So, wie die Station später in stationen.js steht
+  function alsStation(d) {
+    const st = { name: d.name, kurz: d.kurz || vorschlagKurz(d.name), etage: d.etage, raum: d.raum, typ: d.typ, text: d.text };
+    if (d.typ === 'frage') { st.antworten = d.antworten; st.richtig = d.richtig; }
+    if (d.typ === 'wort') st.loesung = d.loesung;
+    return st;
+  }
+  // Ganzer Name, wenn er passt, sonst das erste Wort, das passt. Nie mitten im Wort abschneiden.
+  function vorschlagKurz(name) {
+    const n = name.trim();
+    if (n.length <= 12) return n;
+    return n.split(/[\s/-]+/).find(w => w.length >= 3 && w.length <= 12) || '';
+  }
+
+  // ---------- Hinweise zur Aufgabe ----------
+  function pruefen(d) {
+    const h = [];
+    if (/[!]/.test(d.text + d.antworten.join(''))) h.push('Bitte ohne Ausrufezeichen, die App spricht ruhig.');
+    if (d.text.length > 180) h.push(`Die Aufgabe ist mit ${d.text.length} Zeichen recht lang für Viertklässler. Gut sind bis etwa 150.`);
+    if (d.typ === 'frage') {
+      const voll = d.antworten.filter(Boolean);
+      if (voll.length === 3 && new Set(voll.map(a => a.toLowerCase())).size < 3) h.push('Zwei Antworten sind gleich.');
+      if (voll.length && !d.antworten[d.richtig]) h.push('Die als richtig markierte Antwort ist noch leer.');
+    }
+    if (d.typ === 'wort' && !d.besetzt) h.push('Beim Lösungswort muss jemand an der Station sein, der es verrät. Oder das Wort hängt gut sichtbar im Raum.');
+    if (d.typ === 'wort' && /\s/.test(d.loesung)) h.push('Das Lösungswort hat Leerzeichen. Ein einzelnes Wort ist leichter.');
+    if ((d.kurz || '').length > 12) h.push('Das Wort im Stempel darf höchstens 12 Zeichen haben.');
+    if (d.name.length > 12 && !d.kurz) h.push('Der Name ist zu lang für den Stempel. Bitte ein kurzes Wort eintragen, zum Beispiel NaWi.');
+    return h;
+  }
+  function fehlt(d) {
+    const f = [];
+    if (!d.name) f.push('Name der Station');
+    if (!d.etage) f.push('Etage');
+    if (!d.raum && d.etage !== 'Halle') f.push('Raumnummer');
+    if (!d.text) f.push('Aufgabe');
+    if (d.typ === 'frage' && d.antworten.some(a => !a)) f.push('alle drei Antworten');
+    if (d.typ === 'wort' && !d.loesung) f.push('Lösungswort');
+    if (!(d.kurz || vorschlagKurz(d.name))) f.push('Wort im Stempel');
+    if (!d.von) f.push('Name für Rückfragen');
+    return f;
+  }
+
+  // ---------- Vorschau ----------
+  function vorschau() {
+    const d = lesen();
+    const st = alsStation(d);
+    const name = st.name || 'Name der Station';
+    const ort = d.etage ? L.ort({ ...st, name }) : 'Etage · Raum';
+    let html = `<div class="a-kopf"><div class="a-ort">${esc(ort === name ? '' : ort)}</div><h2 class="a-name">${esc(name)}</h2></div>
+      <p class="a-text">${esc(st.text || 'Hier steht die Aufgabe.')}</p>`;
+    if (ansicht === 'stempel') {
+      html += `<div class="a-lohn"><div class="ring">${stempel(st.kurz || 'Stempel', 0, { unten: R.stempelRing })}</div><p>Stempel bekommen</p></div>
+        <button type="button" class="haupt" tabindex="-1">Zum Stempelpass</button>`;
+    } else if (st.typ === 'frage') {
+      html += `<div class="a-antworten">${st.antworten.map((a, i) => `<button type="button" class="antwort" tabindex="-1">${esc(a || 'Antwort ' + (i + 1))}</button>`).join('')}</div>`;
+    } else if (st.typ === 'wort') {
+      html += `<div class="a-wort"><input placeholder="Lösungswort" tabindex="-1" readonly><button type="button" class="haupt" tabindex="-1">Prüfen</button></div>`;
+    } else {
+      html += `<div class="knopf haupt">Foto aufnehmen</div>`;
+    }
+    $('#vorschau').innerHTML = html;
+    const p = pruefen(d);
+    $('#pruefung').innerHTML = p.map(t => `<p>${esc(t)}</p>`).join('');
+  }
+
+  function typAnzeigen() {
+    const typ = lesen().typ;
+    document.querySelectorAll('[data-nur]').forEach(el => { el.hidden = el.dataset.nur !== typ; });
+  }
+
+  // ---------- Entwurf auf dem Gerät merken ----------
+  function merken() {
+    const f = new FormData(form);
+    localStorage.setItem(ENTWURF, JSON.stringify({ ...Object.fromEntries(f), kurzVonHand }));
+  }
+  function wiederherstellen() {
+    let d;
+    try { d = JSON.parse(localStorage.getItem(ENTWURF) || 'null'); } catch { d = null; }
+    if (!d) return;
+    kurzVonHand = !!d.kurzVonHand;
+    for (const [k, v] of Object.entries(d)) {
+      const els = form.querySelectorAll(`[name="${k}"]`);
+      els.forEach(el => { if (el.type === 'radio') el.checked = el.value === v; else el.value = v; });
+    }
+  }
+
+  // ---------- Text für Mail und Zwischenablage ----------
+  const TYP = { frage: 'Auswahlfrage', wort: 'Lösungswort', foto: 'Foto' };
+  function nachricht(d) {
+    const st = alsStation(d);
+    const zeilen = [
+      'Station für die Schulhaus-Rallye',
+      '',
+      `Station: ${st.name}`,
+      `Ort: ${L.ort(st)}`,
+      `Wort im Stempel: ${st.kurz}`,
+      `Aufgabe (${TYP[st.typ]}): ${st.text}`,
+    ];
+    if (st.typ === 'frage') zeilen.push(`Antworten: ${st.antworten.map((a, i) => i === st.richtig ? `${a} (richtig)` : a).join(' / ')}`);
+    if (st.typ === 'wort') zeilen.push(`Lösungswort: ${st.loesung}`);
+    zeilen.push(`Besetzt: ${d.besetzt ? 'ja' : 'nein'}`, `Von: ${d.von}`);
+    if (d.notiz) zeilen.push(`Bemerkung: ${d.notiz}`);
+    zeilen.push('', 'Für die App, bitte nicht ändern:', 'RALLYE-STATION ' + JSON.stringify({ ...st, besetzt: d.besetzt, von: d.von, notiz: d.notiz }));
+    return zeilen.join('\n');
+  }
+  function bereit() {
+    const d = lesen();
+    const f = fehlt(d);
+    if (f.length) {
+      $('#fehlt').textContent = 'Es fehlt noch: ' + f.join(', ') + '.';
+      return null;
+    }
+    $('#fehlt').textContent = '';
+    return d;
+  }
+
+  let hinweisZeit;
+  function hinweis(text) {
+    const el = $('#hinweis');
+    el.textContent = text; el.classList.add('zeigen');
+    clearTimeout(hinweisZeit);
+    hinweisZeit = setTimeout(() => el.classList.remove('zeigen'), 3000);
+  }
+
+  // ---------- Ereignisse ----------
+  form.addEventListener('input', e => {
+    if (e.target.name === 'kurz') kurzVonHand = e.target.value.trim() !== '';
+    if (e.target.name === 'name' && !kurzVonHand) form.kurz.value = vorschlagKurz(e.target.value);
+    if ($('#fehlt').textContent) bereit();
+    typAnzeigen(); vorschau(); merken();
+  });
+  form.addEventListener('change', () => { typAnzeigen(); vorschau(); merken(); });
+  document.querySelectorAll('[data-ansicht]').forEach(b => b.addEventListener('click', () => {
+    ansicht = b.dataset.ansicht;
+    document.querySelectorAll('[data-ansicht]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    vorschau();
+  }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = bereit();
+    if (!d) return;
+    const betreff = `Rallye-Station: ${d.name}`;
+    location.href = `mailto:${ADRESSE}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(nachricht(d))}`;
+    hinweis('Das Mailprogramm öffnet sich. Dort noch auf Senden tippen.');
+    $('#neu').hidden = false;
+  });
+  $('#kopieren').addEventListener('click', async () => {
+    const d = bereit();
+    if (!d) return;
+    const text = nachricht(d);
+    $('#neu').hidden = false;
+    try { await navigator.clipboard.writeText(text); hinweis('Kopiert. Jetzt in eine Nachricht einfügen und an ' + ADRESSE + ' schicken.'); }
+    catch {
+      const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove();
+      hinweis(ok ? 'Kopiert' : 'Kopieren geht hier nicht. Bitte per Mail abschicken.');
+    }
+  });
+
+  // Nach dem Abschicken: Formular leeren, Name für Rückfragen bleibt
+  $('#neu').addEventListener('click', () => {
+    const von = form.von.value;
+    form.reset(); form.von.value = von; kurzVonHand = false;
+    $('#neu').hidden = true; $('#fehlt').textContent = '';
+    typAnzeigen(); vorschau(); merken();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  wiederherstellen();
+  if (!form.kurz.value && form.name.value) form.kurz.value = vorschlagKurz(form.name.value);
+  typAnzeigen(); vorschau();
+})();
+</script>
+</body>
+</html>
