@@ -34,5 +34,5 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] D2 Einlese-Programm für eingegangene Mails (`scripts/einlesen.js`)
 - [ ] D3 (wichtig) Nachricht an das Kollegium mit Link und Abgabetermin (Termin fehlt noch)
 - [ ] D4 (wichtig) Eingegangene Stationen einlesen (bisher: Kinderschminken, Französisch, Musik angepasst), prüfen (doppelte Räume, Aufgaben), Probestation entfernen, neue `id`
-- [ ] D5 (wichtig) Kinderschminken: Emojis im Namen und Text (Einhorn bricht im Pass in eine eigene Zeile). „Zeig uns das Ergebnis“ stimmt nicht, das Foto sieht niemand. Mit Frau Schwaß klären
-- [ ] D6 (wichtig) Französisch: Raum „107“ ohne Hausnummer. Lösungswort „Paris“ kann man ohne die Station erraten. Mit Frau Spieß klären
+- [x] D5 Kinderschminken: Emojis entfernt, Text „Dann mach ein Foto vom Ergebnis.“
+- [ ] D6 (wichtig) Französisch: Raum „107“ ohne Hausnummer, Eric fragt nach. „Paris“ bleibt (Entscheidung der Lehrkraft)

@@ -41,9 +41,10 @@ window.RALLYE = {
       text: 'Wie viele Basketballkörbe hängen in der Halle?',
       antworten: ['2', '4', '6'], richtig: 2 },
     // Eingereicht 30.11.2026 (Frau Schwaß, besetzt)
-    { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken 🦄', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',
-      text: 'Du warst beim Kinderschminken?\nDann zeig uns das Ergebnis 🤩' },
-    // Eingereicht 30.11.2026 (Frau Spieß, besetzt)
+    // Emojis entfernt, „zeig uns“ zu „mach ein Foto“ (das Foto sieht niemand), 1.12.2026
+    { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',
+      text: 'Du warst beim Kinderschminken? Dann mach ein Foto vom Ergebnis.' },
+    // Eingereicht 30.11.2026 (Frau Spieß, besetzt). „Paris“ bleibt: Entscheidung der Lehrkraft. Hausnummer zu 107 fehlt noch.
     { id: 'franzoesisch', code: '75AY', name: 'Französisch', kurz: 'Französisch', etage: '1. OG', raum: '107', typ: 'wort', loesung: 'Paris',
       text: 'Wie heißt die Hauptstadt von Frankreich?' },
     // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.

@@ -79,3 +79,5 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 22. Lange Namen werden mit deutscher Silbentrennung umbrochen (`hyphens: auto`), nie mitten im Wort ohne Strich.
 23. Räume heißen wie an der Tür **Haus/Raum** (z. B. `3/105`, die Schule hat Haus 1, 2 und 3). Der Hinweis im Pass nennt das Haus extra („in Haus 3 im 1. Obergeschoss“). `npm run check` meldet Räume ohne Hausnummer und Emojis als Hinweis.
 24. Musikraum ist Erics Raum: 3/105, 1. OG, immer besetzt, Lösungswort „Takt“.
+25. Keine Emojis in Stationen (Name, Text, Antworten). Kommen welche mit, entfernt Claude sie beim Eintragen.
+26. Ob eine Aufgabe nur vor Ort lösbar ist (Regel 7), ist eine Empfehlung. Die Aufgabe selbst entscheidet die Lehrkraft der Station, Claude ändert sie nicht inhaltlich (Beispiel: „Paris“ bei Französisch bleibt).
