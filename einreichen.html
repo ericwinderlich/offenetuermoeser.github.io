@@ -6,8 +6,8 @@
 <title>Station einreichen: Schulhaus-Rallye</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3ecdf">
-<link rel="icon" href="icon.svg?v=19" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="icon" href="icon.svg?v=21" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=21">
 <style>
 /* Seite für Lehrkräfte: Formular links, Handy-Vorschau rechts (auf dem Handy darunter) */
 /* Normale Webseite, kein App-Verhalten: frei scrollen und zoomen (Formular für Lehrkräfte, auch in eingebauten Browsern anderer Apps) */
@@ -26,7 +26,7 @@ body { min-height: 0; overflow-x: visible; }
 .formular { display: grid; gap: var(--abstand-5); }
 .block { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: var(--abstand-5) var(--abstand-4); display: grid; gap: var(--abstand-4); }
 .block h2 { font-size: 20px; }
-.feld-gruppe { display: grid; gap: var(--abstand-1); }
+.feld-gruppe { display: grid; gap: var(--abstand-1); align-content: start; }
 .feld-gruppe > label, .feld-gruppe > .beschriftung { font-weight: 700; }
 .feld-gruppe small { color: var(--leise); font-size: 14px; }
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: var(--abstand-3); }
@@ -132,7 +132,7 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
           <div class="feld-gruppe">
             <label for="f-raum">Raumnummer</label>
             <input class="eingabe" id="f-raum" name="raum" maxlength="12" placeholder="z. B. 3/105" inputmode="text">
-            <small>Wie an der Tür: Haus, Schrägstrich, Raum.</small>
+            <small><strong>Hausnummer muss dazu</strong>, wie an der Tür: Haus, Schrägstrich, Raum.</small>
           </div>
         </div>
         <div class="feld-gruppe">
@@ -218,9 +218,9 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
 
 <div id="hinweis" class="hinweis" role="status" aria-live="polite"></div>
 
-<script src="stationen.js?v=19"></script>
-<script src="logik.js?v=19"></script>
-<script src="stempel.js?v=19"></script>
+<script src="stationen.js?v=21"></script>
+<script src="logik.js?v=21"></script>
+<script src="stempel.js?v=21"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik;
