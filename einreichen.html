@@ -6,8 +6,8 @@
 <title>Station einreichen: Schulhaus-Rallye</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3ecdf">
-<link rel="icon" href="icon.svg?v=16" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="icon" href="icon.svg?v=18" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=18">
 <style>
 /* Seite für Lehrkräfte: Formular links, Handy-Vorschau rechts (auf dem Handy darunter) */
 /* Normale Webseite, kein App-Verhalten: frei scrollen und zoomen (Formular für Lehrkräfte, auch in eingebauten Browsern anderer Apps) */
@@ -131,7 +131,8 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
           </div>
           <div class="feld-gruppe">
             <label for="f-raum">Raumnummer</label>
-            <input class="eingabe" id="f-raum" name="raum" maxlength="12" placeholder="z. B. 104" inputmode="text">
+            <input class="eingabe" id="f-raum" name="raum" maxlength="12" placeholder="z. B. 3/105" inputmode="text">
+            <small>Wie an der Tür: Haus, Schrägstrich, Raum.</small>
           </div>
         </div>
         <div class="feld-gruppe">
@@ -217,9 +218,9 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
 
 <div id="hinweis" class="hinweis" role="status" aria-live="polite"></div>
 
-<script src="stationen.js?v=16"></script>
-<script src="logik.js?v=16"></script>
-<script src="stempel.js?v=16"></script>
+<script src="stationen.js?v=18"></script>
+<script src="logik.js?v=18"></script>
+<script src="stempel.js?v=18"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik;
@@ -264,6 +265,8 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
   function pruefen(d) {
     const h = [];
     if (/[!]/.test(d.text + d.antworten.join(''))) h.push('Bitte ohne Ausrufezeichen, die App spricht ruhig.');
+    if (/\p{Extended_Pictographic}/u.test([d.name, d.kurz, d.text, ...d.antworten].join(' '))) h.push('Bitte ohne Emojis. Sie passen nicht zur Schrift der App.');
+    if (d.raum && d.etage !== 'Halle' && !/^\d+\s*\/\s*\S+$/.test(d.raum)) h.push('Die Raumnummer bitte wie an der Tür mit Haus davor, zum Beispiel 3/105.');
     if (d.text.length > 180) h.push(`Die Aufgabe ist mit ${d.text.length} Zeichen recht lang für Viertklässler. Gut sind bis etwa 150.`);
     if (d.typ === 'frage') {
       const voll = d.antworten.filter(Boolean);

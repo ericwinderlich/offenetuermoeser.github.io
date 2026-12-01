@@ -44,6 +44,15 @@ for (const st of R.stationen) {
   if (/!/.test(texte)) f(st, 'Ausrufezeichen im Text');
 }
 
+// Hinweise: kein Fehler, aber vor dem Druck klären
+const hinweise = [];
+const EMOJI = /\p{Extended_Pictographic}/u;
+for (const st of R.stationen) {
+  if (EMOJI.test([st.name, st.kurz, st.text, ...(st.antworten || [])].join(' '))) hinweise.push(`Station „${st.name}“: Emoji im Text (passt nicht zur Schrift, im Stempel unmöglich)`);
+  if (st.raum && st.etage !== 'Halle' && !/^\d+\/\S+$/.test(st.raum)) hinweise.push(`Station „${st.name}“: Raum „${st.raum}“ ohne Hausnummer (Schema Haus/Raum, z. B. 3/105)`);
+}
+if (hinweise.length) console.log(`Hinweise (${hinweise.length}):\n- ` + hinweise.join('\n- '));
+
 if (fehler.length) {
   console.error(`stationen.js hat ${fehler.length} ${fehler.length === 1 ? 'Fehler' : 'Fehler'}:\n- ` + fehler.join('\n- '));
   process.exit(1);

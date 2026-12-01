@@ -66,13 +66,20 @@
 
   // Ein ganzer Satz, wo die Station ist (Hinweis beim Antippen im Pass)
   const ETAGE_LANG = { 'EG': 'Erdgeschoss', '1. OG': '1. Obergeschoss', '2. OG': '2. Obergeschoss', '3. OG': '3. Obergeschoss' };
+  // Räume heißen wie an der Tür „Haus/Raum“, z. B. 3/105. Das Haus steht dann extra im Satz.
+  function haus(raum) {
+    const m = String(raum || '').match(/^\s*(\d+)\s*\/\s*\S/);
+    return m ? m[1] : null;
+  }
   function wo(s) {
     if (s.etage === 'Halle') return `${s.name}: Der Code hängt in der Sporthalle.`;
     const etage = ETAGE_LANG[s.etage] || s.etage;
-    return s.raum ? `${s.name} findest du im ${etage}, Raum ${s.raum}.` : `${s.name} findest du im ${etage}.`;
+    const h = haus(s.raum);
+    const wo = h ? `in Haus ${h} im ${etage}` : `im ${etage}`;
+    return s.raum ? `${s.name} findest du ${wo}, Raum ${s.raum}.` : `${s.name} findest du ${wo}.`;
   }
 
-  const Logik = { DATEN_VERSION, CODE_ZEICHEN, normWort, leseCode, stationZuCode, richtig, leereDaten, migriere, istFertig, ort, wo };
+  const Logik = { DATEN_VERSION, CODE_ZEICHEN, normWort, leseCode, stationZuCode, richtig, leereDaten, migriere, istFertig, ort, wo, haus };
   if (typeof module === 'object' && module.exports) module.exports = Logik;
   else wurzel.Logik = Logik;
 })(typeof window !== 'undefined' ? window : globalThis);

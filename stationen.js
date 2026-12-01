@@ -10,7 +10,8 @@
   etage   'EG', '1. OG', '2. OG' oder 'Halle'
 
   Nach jeder Änderung: npm run check (prüft alles) und npm run bump (neue Version).
-  Die Stationen unten sind Beispiele, bis die echte Liste da ist.
+  Räume wie an der Tür: Hausnummer / Raumnummer, z. B. '3/105' (die Schule hat Haus 1, 2 und 3).
+  Stationen ohne Kommentar „Echt“ oder „Eingereicht“ sind noch Beispiele und fliegen raus, wenn die Liste steht.
 */
 window.RALLYE = {
   id: 'tdot-beispiel',
@@ -18,7 +19,8 @@ window.RALLYE = {
   schule: 'Sekundarschule Möser',
   stempelRing: 'SEK MÖSER',   // unterer Text im Stempelring, kurz halten
   stationen: [
-    { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: 'EG', raum: '012', typ: 'wort', loesung: 'Takt',
+    // Echt (Eric Winderlich, immer da)
+    { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: '1. OG', raum: '3/105', typ: 'wort', loesung: 'Takt',
       text: 'Trommel mit auf der Cajón. Danach verrät dir die Lehrkraft ein Lösungswort.' },
     { id: 'bibliothek', code: 'B7RS', name: 'Bibliothek', kurz: 'Bibliothek', etage: 'EG', raum: '020', typ: 'frage',
       text: 'Auf dem Lesetisch liegt ein Buch mit rotem Punkt. Um welches Tier geht es darin?',
@@ -38,6 +40,12 @@ window.RALLYE = {
     { id: 'sport', code: 'S5JU', name: 'Sporthalle', kurz: 'Sport', etage: 'Halle', raum: '', typ: 'frage',
       text: 'Wie viele Basketballkörbe hängen in der Halle?',
       antworten: ['2', '4', '6'], richtig: 2 },
+    // Eingereicht 30.11.2026 (Frau Schwaß, besetzt)
+    { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken 🦄', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',
+      text: 'Du warst beim Kinderschminken?\nDann zeig uns das Ergebnis 🤩' },
+    // Eingereicht 30.11.2026 (Frau Spieß, besetzt)
+    { id: 'franzoesisch', code: '75AY', name: 'Französisch', kurz: 'Französisch', etage: '1. OG', raum: '107', typ: 'wort', loesung: 'Paris',
+      text: 'Wie heißt die Hauptstadt von Frankreich?' },
     // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
     { id: 'lehrerzimmer', code: 'T3PZ', name: 'Lehrerzimmer', kurz: 'Kollegium', etage: 'EG', raum: '', typ: 'frage',
       text: 'Wo bist du gerade?',

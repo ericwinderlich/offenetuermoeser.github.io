@@ -77,3 +77,5 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 20. Einreich-Seite spricht neutral (keine Anrede), Überschriften sind Wörter, keine Fragen.
 21. Probestation „Lehrerzimmer“ (Code T3PZ) nur für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
 22. Lange Namen werden mit deutscher Silbentrennung umbrochen (`hyphens: auto`), nie mitten im Wort ohne Strich.
+23. Räume heißen wie an der Tür **Haus/Raum** (z. B. `3/105`, die Schule hat Haus 1, 2 und 3). Der Hinweis im Pass nennt das Haus extra („in Haus 3 im 1. Obergeschoss“). `npm run check` meldet Räume ohne Hausnummer und Emojis als Hinweis.
+24. Musikraum ist Erics Raum: 3/105, 1. OG, immer besetzt, Lösungswort „Takt“.
