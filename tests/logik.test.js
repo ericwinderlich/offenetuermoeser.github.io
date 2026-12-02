@@ -39,6 +39,14 @@ describe('Antworten', () => {
     expect(L.richtig(R.stationen[1], 'Gruß')).toBe(false);
     expect(L.richtig(R.stationen[1], '')).toBe(false);
   });
+  it('Lösungswort: Zahlwort und Ziffer gelten beide', () => {
+    const st = { typ: 'wort', loesung: 'drei' };
+    expect(L.richtig(st, '3')).toBe(true);
+    expect(L.richtig(st, 'Drei')).toBe(true);
+    expect(L.richtig(st, '4')).toBe(false);
+    expect(L.richtig({ typ: 'wort', loesung: '12' }, 'zwölf')).toBe(true);
+    expect(L.richtig({ typ: 'wort', loesung: 'Dreieck' }, '3eck')).toBe(false);
+  });
   it('Auswahlfrage', () => {
     expect(L.richtig(R.stationen[2], '2')).toBe(true);
     expect(L.richtig(R.stationen[2], 0)).toBe(false);

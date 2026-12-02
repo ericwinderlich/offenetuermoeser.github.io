@@ -17,7 +17,7 @@ const STRICH = /[–—]/;
 if (!R || !Array.isArray(R.stationen)) { console.error('stationen.js enthält kein window.RALLYE mit stationen'); process.exit(1); }
 if (!R.id) f(null, 'id fehlt');
 if (!R.stationen.length) f(null, 'keine Stationen');
-if (R.stationen.length > 12) f(null, `${R.stationen.length} Stationen passen nicht mehr gut in den Pass (höchstens 12)`);
+if (R.stationen.length > 24) f(null, `${R.stationen.length} Stationen sind zu viele für einen Besuch (höchstens 24)`);
 
 const ids = new Set(), codes = new Set();
 for (const st of R.stationen) {

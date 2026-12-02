@@ -47,6 +47,12 @@ window.RALLYE = {
     // Eingereicht 30.11.2026 (Frau Spieß, besetzt). „Paris“ bleibt: Entscheidung der Lehrkraft. Hausnummer zu 107 fehlt noch.
     { id: 'franzoesisch', code: '75AY', name: 'Französisch', kurz: 'Französisch', etage: '1. OG', raum: '107', typ: 'wort', loesung: 'Paris',
       text: 'Wie heißt die Hauptstadt von Frankreich?' },
+    // Eingereicht 1.12.2026 (Frau Kießling, besetzt). Raum „HG“ unklar, Hausnummer fehlt.
+    { id: 'schulrundgang', code: 'W9SE', name: 'Schulrundgang', kurz: 'Schule', etage: 'EG', raum: 'HG', typ: 'wort', loesung: 'drei',
+      text: 'Wie viele Ein-/ Ausgänge hat die Mensa?' },
+    // Eingereicht 1.12.2026 (Frau Winkler, besetzt). Bemerkung: Material wird noch gebraucht.
+    { id: 'schulsozialarbeit', code: '6DQ8', name: 'Schulsozialarbeit', kurz: 'Schulsozi', etage: '1. OG', raum: '1/216', typ: 'wort', loesung: 'Stressabbau',
+      text: 'Für was ist der gebastelte Gegenstand gut?' },
     // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
     { id: 'lehrerzimmer', code: 'T3PZ', name: 'Lehrerzimmer', kurz: 'Kollegium', etage: 'EG', raum: '', typ: 'frage',
       text: 'Wo bist du gerade?',

@@ -81,3 +81,6 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 24. Musikraum ist Erics Raum: 3/105, 1. OG, immer besetzt, Lösungswort „Takt“.
 25. Keine Emojis in Stationen (Name, Text, Antworten). Kommen welche mit, entfernt Claude sie beim Eintragen.
 26. Ob eine Aufgabe nur vor Ort lösbar ist (Regel 7), ist eine Empfehlung. Die Aufgabe selbst entscheidet die Lehrkraft der Station, Claude ändert sie nicht inhaltlich (Beispiel: „Paris“ bei Französisch bleibt).
+27. Beim Lösungswort zählen Zahlwort und Ziffer gleich („drei“ = „3“, null bis zwölf), zusätzlich zu Groß/klein, Leerzeichen und Umlauten.
+28. Mehrere Tabs dürfen sich nie Stempel überschreiben: vor jedem Stempel den Stand aus dem Speicher neu lesen, andere Tabs über das `storage`-Ereignis mitziehen.
+29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er am Infostand ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).

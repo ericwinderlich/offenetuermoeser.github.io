@@ -123,6 +123,7 @@
 
   // ---------- Aufgabe ----------
   function oeffne(st) {
+    daten = laden();   // ein anderer Tab kann inzwischen Stempel gesetzt haben
     if (!daten.gestartet) { daten.gestartet = true; speichern(); }
     const el = $('#aufgabe');
     const kopf = `<div class="a-kopf"><div class="a-ort">${esc(L.ort(st))}</div><h2 class="a-name">${esc(st.name)}</h2></div>`;
@@ -143,6 +144,7 @@
     const rueck = el.querySelector('.a-rueck');
 
     function geschafft() {
+      daten = laden();   // nie einen älteren Stand aus diesem Tab über Stempel aus einem anderen Tab schreiben
       if (!erledigt(st.id)) daten.erledigt.push(st.id);
       if (L.istFertig(daten, R) && !daten.fertigUm) daten.fertigUm = Date.now();
       speichern(); fortschritt();
@@ -231,6 +233,7 @@
   // ---------- Ziel ----------
   function ende() {
     $('#ende-pass').innerHTML = felder();
+    $('#ende-pass').classList.toggle('drei', S.length > 8);
     zeige('s-ende');
   }
   function uhr() {
@@ -275,6 +278,21 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) Scanner.stop();
     else if ($('#s-scan').classList.contains('aktiv')) scan();
+  });
+
+  // Stempel aus einem anderen Tab sofort übernehmen (die Handykamera öffnet Stationen oft in einem neuen Tab)
+  addEventListener('storage', e => {
+    if (e.key !== SCHLUESSEL) return;
+    daten = laden();
+    fortschritt();
+    if ($('#s-pass').classList.contains('aktiv') || $('#s-ende').classList.contains('aktiv') || $('#s-start').classList.contains('aktiv')) oben();
+  });
+  // Zurück in den Tab: Stand neu lesen
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    daten = laden();
+    fortschritt();
+    if ($('#s-pass').classList.contains('aktiv')) pass();
   });
 
   fortschritt();

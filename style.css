@@ -163,6 +163,14 @@ button, .knopf {
 .pass.klein .ring { width: 66px; height: 66px; }
 .pass.klein .feld { padding: var(--abstand-2); }
 .pass.klein .feld-ort { display: none; }
+/* Ab 9 Stationen drei Spalten, damit der Ziel-Bildschirm am Infostand auf einen Blick passt */
+.pass.drei { grid-template-columns: repeat(3, 1fr); }
+.pass.drei .feld { border-right: 1px dashed var(--linie); border-bottom: 1px dashed var(--linie); }
+.pass.drei .feld:nth-child(3n) { border-right: 0; }
+.pass.drei .feld:nth-child(3n+1):nth-last-child(-n+3),
+.pass.drei .feld:nth-child(3n+1):nth-last-child(-n+3) ~ .feld { border-bottom: 0; }
+.pass.drei .ring { width: 56px; height: 56px; }
+.pass.drei .feld-name { font-size: 14px; }
 #ende-pass { animation: schweben 3s ease-in-out infinite; }
 @keyframes schweben { 50% { transform: rotate(-.6deg); } }
 .uhr { font-family: Archivo, sans-serif; font-stretch: 85%; font-weight: 700; font-size: 26px; margin-top: var(--abstand-4); }

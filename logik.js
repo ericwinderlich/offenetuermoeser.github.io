@@ -7,10 +7,14 @@
   const CODE_ZEICHEN = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
   // Groß/klein, Leerzeichen und Umlaut-Schreibweisen sind egal
+  // Zahlwörter zählen wie Ziffern: „drei“ = „3“ (Kinder tippen beides)
+  const ZAHLEN = ['NULL', 'EINS', 'ZWEI', 'DREI', 'VIER', 'FUENF', 'SECHS', 'SIEBEN', 'ACHT', 'NEUN', 'ZEHN', 'ELF', 'ZWOELF'];
   function normWort(t) {
-    return String(t || '').toUpperCase()
+    const w = String(t || '').toUpperCase()
       .replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE').replace(/ß/g, 'SS')
       .replace(/[^A-Z0-9]/g, '');
+    const i = w === 'EIN' || w === 'EINE' ? 1 : ZAHLEN.indexOf(w);
+    return i >= 0 ? String(i) : w;
   }
 
   // Aus gescanntem Text oder getipptem Code den Stationscode holen.
