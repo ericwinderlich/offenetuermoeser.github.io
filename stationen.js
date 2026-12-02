@@ -11,7 +11,7 @@
 
   Nach jeder Änderung: npm run check (prüft alles) und npm run bump (neue Version).
   Räume wie an der Tür: Hausnummer / Raumnummer, z. B. '3/105' (die Schule hat Haus 1, 2 und 3).
-  Stationen ohne Kommentar „Echt“ oder „Eingereicht“ sind noch Beispiele und fliegen raus, wenn die Liste steht.
+  Nur echte Stationen. Die Beispielstationen vom Anfang sind seit 2.12.2026 raus.
 */
 window.RALLYE = {
   id: 'tdot-beispiel',
@@ -22,24 +22,6 @@ window.RALLYE = {
     // Echt (Eric Winderlich, immer da)
     { id: 'musik', code: 'M4TK', name: 'Musikraum', kurz: 'Musik', etage: '1. OG', raum: '3/105', typ: 'wort', loesung: 'Takt',
       text: 'Trommel mit auf der Cajón. Danach verrät dir die Lehrkraft ein Lösungswort.' },
-    { id: 'bibliothek', code: 'B7RS', name: 'Bibliothek', kurz: 'Bibliothek', etage: 'EG', raum: '020', typ: 'frage',
-      text: 'Auf dem Lesetisch liegt ein Buch mit rotem Punkt. Um welches Tier geht es darin?',
-      antworten: ['Fuchs', 'Eule', 'Wal'], richtig: 1 },
-    { id: 'mensa', code: 'F3WN', name: 'Mensa', kurz: 'Mensa', etage: 'EG', raum: '030', typ: 'foto',
-      text: 'Mach ein Foto von dir oder deiner Familie an der Fotowand.' },
-    { id: 'bio', code: 'Z8HM', name: 'Biologie', kurz: 'Biologie', etage: '1. OG', raum: '104', typ: 'frage',
-      text: 'Schau durch das Mikroskop. Was liegt darunter?',
-      antworten: ['Zwiebelhaut', 'Fliegenflügel', 'Sandkorn'], richtig: 1 },
-    { id: 'kunst', code: 'K6PV', name: 'Kunstraum', kurz: 'Kunst', etage: '1. OG', raum: '112', typ: 'foto',
-      text: 'Such dir in der Ausstellung dein Lieblingsbild aus und fotografiere es.' },
-    { id: 'chemie', code: 'C9XE', name: 'Chemie', kurz: 'Chemie', etage: '2. OG', raum: '201', typ: 'frage',
-      text: 'Sieh dir den Versuch an. Welche Farbe hat die Flüssigkeit am Ende?',
-      antworten: ['Blau', 'Rot', 'Grün'], richtig: 1 },
-    { id: 'computer', code: 'R2DQ', name: 'Computerraum', kurz: 'Computer', etage: '2. OG', raum: '207', typ: 'wort', loesung: 'Robo',
-      text: 'Steuere den kleinen Roboter durch das Labyrinth. Am Ziel steht das Lösungswort.' },
-    { id: 'sport', code: 'S5JU', name: 'Sporthalle', kurz: 'Sport', etage: 'Halle', raum: '', typ: 'frage',
-      text: 'Wie viele Basketballkörbe hängen in der Halle?',
-      antworten: ['2', '4', '6'], richtig: 2 },
     // Eingereicht 30.11.2026 (Frau Schwaß, besetzt)
     // Emojis entfernt, „zeig uns“ zu „mach ein Foto“ (das Foto sieht niemand), 1.12.2026
     { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',

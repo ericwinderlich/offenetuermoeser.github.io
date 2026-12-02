@@ -40,3 +40,4 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [ ] D8 (wichtig) Schulrundgang: Raum „HG“ unklar (kein Haus/Raum). Station heißt „Schulrundgang“, die Frage betrifft die Mensa: Wo hängt der Code?
 - [ ] D9 (wichtig) Schulsozialarbeit: Lösungswort „Stressabbau“ muss genau so getippt werden („gegen Stress“ zählt nicht). Frau Winkler sagt es vor Ort, sonst scheitern Kinder. Raum 1/216 im 1. OG prüfen. Bemerkung: Material wird noch gebraucht
 - [x] D10 (kritisch) Zwei Tabs konnten sich Stempel überschreiben. Behoben, getestet mit zwei echten Tabs
+- [x] D11 Die 7 Beispielstationen vom Anfang entfernt (Stempel darauf fallen auf den Handys still weg)
