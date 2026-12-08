@@ -42,3 +42,5 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] D10 (kritisch) Zwei Tabs konnten sich Stempel überschreiben. Behoben, getestet mit zwei echten Tabs
 - [x] D11 Die 7 Beispielstationen vom Anfang entfernt (Stempel darauf fallen auf den Handys still weg)
 - [x] D12 Kaffee und Süßes (Frau Scheller, 3/Mensa) und Werkenraum (Herr Minke, 1/109) eingetragen
+- [x] D13 Station von Herrn Schumacher (1/203, Englisch) eingetragen. Abgleich mit Erics Postfach (8.12.): alle 7 Einreichungen sind drin
+- [ ] D14 (klein) Schumacher: Name „Room of Mr. Schumacher, Klasse 9c“ bricht im Pass in zwei Zeilen (Reihe höher als die anderen). „Xmas“ ist auch richtig, zählt aber als falsch
