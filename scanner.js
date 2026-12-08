@@ -13,7 +13,7 @@
     if (!ladeJsQR) {
       ladeJsQR = new Promise(fertig => {
         const tag = document.createElement('script');
-        tag.src = 'lib/jsQR.js?v=25';
+        tag.src = 'lib/jsQR.js?v=26';
         tag.onload = () => fertig(typeof jsQR === 'function');
         tag.onerror = () => { ladeJsQR = null; fertig(false); };
         document.head.appendChild(tag);

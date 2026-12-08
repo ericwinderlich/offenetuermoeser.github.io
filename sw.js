@@ -3,11 +3,11 @@
   App-Seite zuerst vom Server (nach 3 s oder offline aus dem Cache, falls dort schon da), andere Seiten aus dem Netz, Dateien aus dem Cache.
   CACHE und ?v=N erhöht scripts/bump.js (npm run bump).
 */
-const CACHE = 'rallye-v25';
+const CACHE = 'rallye-v26';
 const DATEIEN = [
   './', 'index.html',
-  'style.css?v=25', 'ruhig.js?v=25', 'stationen.js?v=25', 'logik.js?v=25', 'stempel.js?v=25', 'scanner.js?v=25', 'app.js?v=25',
-  'lib/jsQR.js?v=25', 'manifest.json?v=25', 'icon.svg?v=25', 'icon-180.png?v=25',
+  'style.css?v=26', 'ruhig.js?v=26', 'stationen.js?v=26', 'logik.js?v=26', 'stempel.js?v=26', 'scanner.js?v=26', 'app.js?v=26',
+  'lib/jsQR.js?v=26', 'manifest.json?v=26', 'icon.svg?v=26', 'icon-180.png?v=26',
   'fonts/andika-400.woff2', 'fonts/andika-700.woff2', 'fonts/archivo.woff2',
 ];
 

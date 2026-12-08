@@ -35,6 +35,13 @@ window.RALLYE = {
     // Eingereicht 1.12.2026 (Frau Winkler, besetzt). Bemerkung: Material wird noch gebraucht.
     { id: 'schulsozialarbeit', code: '6DQ8', name: 'Schulsozialarbeit', kurz: 'Schulsozi', etage: '1. OG', raum: '1/216', typ: 'wort', loesung: 'Stressabbau',
       text: 'Für was ist der gebastelte Gegenstand gut?' },
+    // Eingereicht (Frau Scheller, besetzt)
+    { id: 'kaffee-und-suesses', code: 'F83X', name: 'Kaffee und Süßes', kurz: 'Süßes', etage: 'EG', raum: '3/Mensa', typ: 'foto',
+      text: 'Mach hier ein süßes Foto.' },
+    // Eingereicht (Herr Minke, besetzt)
+    { id: 'werkenraum', code: 'KG5Q', name: 'Werkenraum', kurz: 'Werkenraum', etage: 'EG', raum: '1/109', typ: 'frage',
+      text: 'Wie viele Schraubstöcke befinden sich im Raum?',
+      antworten: ['10', '12', '14'], richtig: 2 },
     // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
     { id: 'lehrerzimmer', code: 'T3PZ', name: 'Lehrerzimmer', kurz: 'Kollegium', etage: 'EG', raum: '', typ: 'frage',
       text: 'Wo bist du gerade?',
