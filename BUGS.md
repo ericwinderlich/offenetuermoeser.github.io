@@ -43,4 +43,4 @@ Schwere: **kritisch** (Datenverlust, App unbenutzbar), **wichtig** (stört im Al
 - [x] D11 Die 7 Beispielstationen vom Anfang entfernt (Stempel darauf fallen auf den Handys still weg)
 - [x] D12 Kaffee und Süßes (Frau Scheller, 3/Mensa) und Werkenraum (Herr Minke, 1/109) eingetragen
 - [x] D13 Station von Herrn Schumacher (1/203, Englisch) eingetragen. Abgleich mit Erics Postfach (8.12.): alle 7 Einreichungen sind drin
-- [x] D14 Schumacher heißt im Pass „Englisch“ (Name war zu lang). Offen bei Herrn Schumacher: „Xmas“ ist auch richtig, zählt aber als falsch; Stempelwort ist noch „Room“
+- [x] D14 Schumacher heißt im Pass „Englisch“ (Name war zu lang). Offen bei Herrn Schumacher: „Xmas“ ist auch richtig, zählt aber als falsch; Stempelwort jetzt auch „Englisch“

@@ -43,8 +43,8 @@ window.RALLYE = {
     { id: 'werkenraum', code: 'KG5Q', name: 'Werkenraum', kurz: 'Werkenraum', etage: 'EG', raum: '1/109', typ: 'frage',
       text: 'Wie viele Schraubstöcke befinden sich im Raum?',
       antworten: ['10', '12', '14'], richtig: 2 },
-    // Eingereicht (Herr Schumacher, besetzt). Name „Room of Mr. Schumacher, Klasse 9c“ war zu lang für den Pass, Eric: „Englisch“
-    { id: 'schumacher-9c', code: '6M55', name: 'Englisch', kurz: 'Room', etage: '1. OG', raum: '1/203', typ: 'frage',
+    // Eingereicht (Herr Schumacher, besetzt). Name „Room of Mr. Schumacher, Klasse 9c“ war zu lang für den Pass, Eric: „Englisch“ (auch im Stempel)
+    { id: 'schumacher-9c', code: '6M55', name: 'Englisch', kurz: 'Englisch', etage: '1. OG', raum: '1/203', typ: 'frage',
       text: 'What is "Weihnachten" in English?',
       antworten: ['Christmas', 'Chisnight', 'Xmas'], richtig: 0 },
     // Probestation für die Vorstellung in der Dienstberatung. Vor dem Tag der offenen Tür entfernen.
