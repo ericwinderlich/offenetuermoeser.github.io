@@ -3,172 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schulhaus-Rallye: Druckvorlagen</title>
+<title>Schulhaus-Rallye ist umgezogen</title>
 <meta name="robots" content="noindex">
+<script>
+  // Die Rallye ist umgezogen. Gleiche Seite und gleicher Stationscode (#s=...) unter der neuen Adresse öffnen.
+  (function () {
+    var alt = '/offenetuermoeser.github.io/';
+    var pfad = location.pathname.indexOf(alt) === 0 ? location.pathname.slice(alt.length) : '';
+    var ziel = 'https://offenetuermoeser.github.io/' + pfad + location.search + location.hash;
+    // Alten Offline-Speicher dieser Adresse abräumen, damit er nichts mehr ausliefert
+    try {
+      if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });
+      if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); });
+    } catch (e) { /* egal, Weiterleitung geht vor */ }
+    location.replace(ziel);
+  })();
+</script>
 <style>
-@font-face { font-family: Andika; src: url(fonts/andika-400.woff2) format('woff2'); font-weight: 400; }
-@font-face { font-family: Andika; src: url(fonts/andika-700.woff2) format('woff2'); font-weight: 700; }
-@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
-:root { --tinte: #2a2620; --leise: #786e60; --linie: #cfc3ad; --stempel: #c23b2a; --papier: #f3ecdf; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #d9d4ca; color: var(--tinte); font: 16px/1.45 Andika, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-
-/* Leiste nur am Bildschirm */
-.werkzeug { position: sticky; top: 0; z-index: 5; background: var(--papier); border-bottom: 1px solid var(--linie); padding: 16px 24px; display: grid; gap: 12px; }
-.werkzeug h1 { margin: 0; font-size: 22px; }
-.werkzeug-zeile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.werkzeug label { font-weight: 700; }
-.werkzeug input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border: 2px solid var(--tinte); border-radius: 6px; flex: 1 1 320px; min-width: 0; }
-.werkzeug button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 2px solid var(--tinte); border-radius: 6px; background: #fffaf1; color: var(--tinte); cursor: pointer; }
-.werkzeug button.an { background: var(--tinte); color: #fffaf1; }
-.werkzeug p { margin: 0; color: var(--leise); }
-.werkzeug .warnung { color: var(--stempel); font-weight: 700; }
-
-/* A4-Seiten */
-.seiten { padding: 24px 0 48px; display: grid; justify-items: center; gap: 24px; }
-.seite { width: 210mm; height: 297mm; background: #fff; overflow: hidden; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-[hidden] { display: none !important; }
-
-/* Plakate */
-.plakat { height: 100%; padding: 18mm 18mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.plakat .oben { font-size: 15pt; letter-spacing: .14em; text-transform: uppercase; color: var(--leise); font-weight: 700; }
-.plakat .gross { font-size: 64pt; line-height: 1.02; font-weight: 700; margin: 6mm 0 2mm; overflow-wrap: anywhere; }
-.plakat .ort { font-size: 24pt; color: var(--leise); }
-.plakat .qr { width: 110mm; height: 110mm; margin: 10mm 0 6mm; }
-.plakat .qr svg { width: 100%; height: 100%; display: block; }
-.plakat .anleitung { font-size: 17pt; max-width: 150mm; }
-.plakat .code { margin-top: 6mm; font-size: 15pt; color: var(--leise); }
-.plakat .code b { display: block; font-family: Archivo, sans-serif; font-stretch: 85%; font-size: 44pt; letter-spacing: .25em; color: var(--tinte); margin-left: .25em; }
-.plakat .fuss { margin-top: auto; font-size: 12pt; color: var(--leise); }
-.plakat .stempel-bild { width: 46mm; height: 46mm; color: var(--stempel); margin-top: 4mm; }
-.plakat.start .qr { width: 100mm; height: 100mm; margin-top: 8mm; }
-.stempel { transform: rotate(var(--dreh, -8deg)); overflow: visible; }
-.stempel text { font-family: Archivo, sans-serif; font-stretch: 70%; font-weight: 800; fill: currentColor; }
-
-/* Papierpass: zwei A5-Pässe auf einer A4-Seite */
-.papier { height: 148.5mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column; }
-.papier + .papier { border-top: 1px dashed #999; }
-.papier-kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4mm; }
-.papier-kopf h2 { margin: 0; font-size: 18pt; }
-.papier-kopf span { color: var(--leise); font-size: 10pt; }
-.papier-felder { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; border: 1px solid var(--linie); }
-.pf { padding: 2.5mm; display: flex; flex-direction: column; align-items: center; text-align: center; border-right: 1px dashed var(--linie); border-bottom: 1px dashed var(--linie); }
-.pf:nth-child(4n) { border-right: 0; }
-.pf-ring { width: 22mm; height: 22mm; border: 1.5px dashed var(--linie); border-radius: 50%; display: grid; place-items: center; font-family: Archivo, sans-serif; font-stretch: 75%; font-weight: 700; font-size: 14pt; color: var(--linie); }
-.pf-name { font-weight: 700; font-size: 10.5pt; margin-top: 1.5mm; line-height: 1.15; }
-.pf-ort { font-size: 8.5pt; color: var(--leise); }
-.pf-antwort { margin-top: auto; width: 100%; border-bottom: 1px solid var(--tinte); height: 6mm; font-size: 7pt; color: var(--leise); text-align: left; }
-.papier-fuss { margin-top: 3mm; font-size: 9.5pt; color: var(--leise); text-align: center; }
-
-@page { size: A4; margin: 0; }
-@media print {
-  body { background: none; }
-  .werkzeug { display: none; }
-  .seiten { padding: 0; gap: 0; display: block; }
-  .seite { box-shadow: none; break-after: page; }
-  .seite:last-child { break-after: auto; }
-}
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3ecdf; color: #2a2620; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { color: #27457f; font-weight: 700; }
 </style>
 </head>
 <body>
-<div class="werkzeug">
-  <h1>Druckvorlagen</h1>
-  <div class="werkzeug-zeile">
-    <label for="adresse">Adresse der Rallye</label>
-    <input id="adresse" spellcheck="false" autocomplete="off">
-  </div>
-  <p id="adresse-hinweis"></p>
-  <div class="werkzeug-zeile">
-    <button type="button" data-zeige="plakate" class="an">Plakate</button>
-    <button type="button" data-zeige="papier">Papierpass</button>
-    <button type="button" id="drucken">Drucken</button>
-  </div>
-  <p>Plakate: eins für den Eingang, eins pro Station. Papierpass: zwei Pässe pro Seite, für Besucher ohne Handy. Beim Drucken „Ränder: keine“ und „Hintergrundgrafiken“ einschalten.</p>
-</div>
-<div class="seiten" id="plakate"></div>
-<div class="seiten" id="papier" hidden></div>
-
-<script src="stationen.js?v=31"></script>
-<script src="logik.js?v=31"></script>
-<script src="stempel.js?v=31"></script>
-<script src="lib/qrcode.js?v=31"></script>
-<script>
-(function () {
-  const R = window.RALLYE, L = window.Logik, S = R.stationen;
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const feld = document.getElementById('adresse');
-  const ring = { unten: R.stempelRing || 'SEK MÖSER', tinte: false };
-
-  // Vorgabe: der Ordner, in dem diese Seite liegt
-  const vorgabe = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-  feld.value = localStorage.getItem('rallye-druck-adresse') || vorgabe;
-
-  function qr(text) {
-    const q = qrcode(0, 'M');
-    q.addData(text, 'Byte');
-    q.make();
-    return q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
-  }
-  function basis() {
-    let a = feld.value.trim();
-    if (a && !a.endsWith('/') && !/\.html?$/.test(a)) a += '/';
-    return a;
-  }
-
-  function plakate() {
-    const b = basis();
-    const start = `<div class="seite"><div class="plakat start">
-      <div class="oben">${esc(R.schule)}</div>
-      <div class="gross">${esc(R.titel)}</div>
-      <div class="stempel-bild">${stempel('Start', 0, ring)}</div>
-      <div class="qr">${qr(b)}</div>
-      <p class="anleitung">Scanne den Code mit der Kamera deines Handys. Du brauchst keine App und keine Anmeldung.</p>
-      <div class="fuss">${S.length} Stationen im ganzen Schulhaus. Die Reihenfolge ist egal.</div>
-    </div></div>`;
-    const stationen = S.map((s, i) => `<div class="seite"><div class="plakat">
-      <div class="oben">Station ${i + 1}</div>
-      <div class="gross">${esc(s.name)}</div>
-      <div class="ort">${L.ort(s) === s.name ? '&nbsp;' : esc(L.ort(s))}</div>
-      <div class="qr">${qr(b + '#s=' + s.code)}</div>
-      <p class="anleitung">Scanne den Code mit „Code scannen“ in der Rallye oder mit der Kamera deines Handys.</p>
-      <div class="code">Code zum Eintippen<b>${esc(s.code)}</b></div>
-      <div class="fuss">${esc(R.titel)} · ${esc(R.schule)}</div>
-    </div></div>`).join('');
-    document.getElementById('plakate').innerHTML = start + stationen;
-  }
-
-  function papier() {
-    const pass = `<div class="papier">
-      <div class="papier-kopf"><h2>${esc(R.titel)}: Stempelpass</h2><span>${esc(R.schule)}</span></div>
-      <div class="papier-felder">${S.map((s, i) => `<div class="pf">
-        <div class="pf-ring">${i + 1}</div>
-        <div class="pf-name">${esc(s.name)}</div><div class="pf-ort">${L.ort(s) === s.name ? '&nbsp;' : esc(L.ort(s))}</div>
-        <div class="pf-antwort">${s.typ === 'foto' ? '' : 'Antwort'}</div></div>`).join('')}</div>
-      <p class="papier-fuss">An jeder Station bekommst du nach der Aufgabe einen Stempel. Mit allen Stempeln zum Infostand.</p>
-    </div>`;
-    document.getElementById('papier').innerHTML = `<div class="seite">${pass}${pass}</div>`;
-  }
-
-  function hinweis() {
-    const b = basis();
-    const el = document.getElementById('adresse-hinweis');
-    const lokal = /^https?:\/\/(localhost|127\.|192\.168\.|10\.|172\.)/.test(b);
-    el.className = lokal ? 'warnung' : '';
-    el.textContent = lokal
-      ? 'Das ist eine Testadresse auf diesem Computer. Für den Tag der offenen Tür erst drucken, wenn die Rallye online ist, und dann diese Seite dort öffnen.'
-      : 'Alle QR-Codes führen zu dieser Adresse. Vor dem Drucken einmal mit dem Handy testen.';
-  }
-
-  function alles() { plakate(); papier(); hinweis(); }
-  feld.addEventListener('input', () => { localStorage.setItem('rallye-druck-adresse', feld.value.trim()); alles(); });
-  document.querySelectorAll('[data-zeige]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-zeige]').forEach(x => x.classList.toggle('an', x === b));
-    document.getElementById('plakate').hidden = b.dataset.zeige !== 'plakate';
-    document.getElementById('papier').hidden = b.dataset.zeige !== 'papier';
-  }));
-  document.getElementById('drucken').addEventListener('click', () => print());
-  alles();
-})();
-</script>
+<p>Die Schulhaus-Rallye ist umgezogen.<br><a href="https://offenetuermoeser.github.io/">offenetuermoeser.github.io</a></p>
 </body>
 </html>

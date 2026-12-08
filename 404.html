@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schulhaus-Rallye ist umgezogen</title>
+<meta name="robots" content="noindex">
+<script>
+  // Die Rallye ist umgezogen. Gleiche Seite und gleicher Stationscode (#s=...) unter der neuen Adresse öffnen.
+  (function () {
+    var alt = '/offenetuermoeser.github.io/';
+    var pfad = location.pathname.indexOf(alt) === 0 ? location.pathname.slice(alt.length) : '';
+    var ziel = 'https://offenetuermoeser.github.io/' + pfad + location.search + location.hash;
+    // Alten Offline-Speicher dieser Adresse abräumen, damit er nichts mehr ausliefert
+    try {
+      if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });
+      if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); });
+    } catch (e) { /* egal, Weiterleitung geht vor */ }
+    location.replace(ziel);
+  })();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3ecdf; color: #2a2620; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { color: #27457f; font-weight: 700; }
+</style>
+</head>
+<body>
+<p>Die Schulhaus-Rallye ist umgezogen.<br><a href="https://offenetuermoeser.github.io/">offenetuermoeser.github.io</a></p>
+</body>
+</html>
