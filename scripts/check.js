@@ -49,7 +49,8 @@ const hinweise = [];
 const EMOJI = /\p{Extended_Pictographic}/u;
 for (const st of R.stationen) {
   if (EMOJI.test([st.name, st.kurz, st.text, ...(st.antworten || [])].join(' '))) hinweise.push(`Station „${st.name}“: Emoji im Text (passt nicht zur Schrift, im Stempel unmöglich)`);
-  if (st.raum && st.etage !== 'Halle' && !/^\d+\/\S+$/.test(st.raum)) hinweise.push(`Station „${st.name}“: Raum „${st.raum}“ ohne Hausnummer (Schema Haus/Raum, z. B. 3/105)`);
+  if (st.raum && st.etage !== 'Halle' && /^\d+$/.test(st.raum)) hinweise.push(`Station „${st.name}“: Raum „${st.raum}“ ohne Hausnummer (Schema Haus/Raum, z. B. 3/105)`);
+  if (st.raum && /^[A-ZÄÖÜ]{1,3}$/.test(st.raum)) hinweise.push(`Station „${st.name}“: Ort „${st.raum}“ ist eine Abkürzung, bitte ausschreiben (z. B. Eingang Hauptgebäude)`);
 }
 if (hinweise.length) console.log(`Hinweise (${hinweise.length}):\n- ` + hinweise.join('\n- '));
 

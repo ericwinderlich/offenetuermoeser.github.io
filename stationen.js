@@ -11,6 +11,7 @@
 
   Nach jeder Änderung: npm run check (prüft alles) und npm run bump (neue Version).
   Räume wie an der Tür: Hausnummer / Raumnummer, z. B. '3/105' (die Schule hat Haus 1, 2 und 3).
+  Ohne Raum einen Ort ausschreiben, z. B. 'Haupteingang' (dann ohne „Raum“ davor).
   Nur echte Stationen. Die Beispielstationen vom Anfang sind seit 2.12.2026 raus.
 */
 window.RALLYE = {
@@ -26,11 +27,11 @@ window.RALLYE = {
     // Emojis entfernt, „zeig uns“ zu „mach ein Foto“ (das Foto sieht niemand), 1.12.2026
     { id: 'kinderschminken', code: 'U93F', name: 'Kinderschminken', kurz: 'Schminken', etage: '1. OG', raum: '3/103', typ: 'foto',
       text: 'Du warst beim Kinderschminken? Dann mach ein Foto vom Ergebnis.' },
-    // Eingereicht 30.11.2026 (Frau Spieß, besetzt). „Paris“ bleibt: Entscheidung der Lehrkraft. Hausnummer zu 107 fehlt noch.
-    { id: 'franzoesisch', code: '75AY', name: 'Französisch', kurz: 'Französisch', etage: '1. OG', raum: '107', typ: 'wort', loesung: 'Paris',
+    // Eingereicht 30.11.2026 (Frau Spieß, besetzt). „Paris“ bleibt: Entscheidung der Lehrkraft.
+    { id: 'franzoesisch', code: '75AY', name: 'Französisch', kurz: 'Französisch', etage: '1. OG', raum: '1/107', typ: 'wort', loesung: 'Paris',
       text: 'Wie heißt die Hauptstadt von Frankreich?' },
-    // Eingereicht 1.12.2026 (Frau Kießling, besetzt). Raum „HG“ unklar, Hausnummer fehlt.
-    { id: 'schulrundgang', code: 'W9SE', name: 'Schulrundgang', kurz: 'Schule', etage: 'EG', raum: 'HG', typ: 'wort', loesung: 'drei',
+    // Eingereicht 1.12.2026 (Frau Kießling, besetzt). „HG“ = Hauptgebäude, Code hängt am Haupteingang (Eingang des Hauptgebäudes).
+    { id: 'schulrundgang', code: 'W9SE', name: 'Schulrundgang', kurz: 'Schule', etage: 'EG', raum: 'Haupteingang', typ: 'wort', loesung: 'drei',
       text: 'Wie viele Ein-/ Ausgänge hat die Mensa?' },
     // Eingereicht 1.12.2026 (Frau Winkler, besetzt). Bemerkung: Material wird noch gebraucht.
     { id: 'schulsozialarbeit', code: '6DQ8', name: 'Schulsozialarbeit', kurz: 'Schulsozi', etage: '1. OG', raum: '1/216', typ: 'wort', loesung: 'Stressabbau',

@@ -6,8 +6,8 @@
 <title>Station einreichen: Schulhaus-Rallye</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3ecdf">
-<link rel="icon" href="icon.svg?v=26" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="icon" href="icon.svg?v=28" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=28">
 <style>
 /* Seite für Lehrkräfte: Formular links, Handy-Vorschau rechts (auf dem Handy darunter) */
 /* Normale Webseite, kein App-Verhalten: frei scrollen und zoomen (Formular für Lehrkräfte, auch in eingebauten Browsern anderer Apps) */
@@ -218,9 +218,9 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
 
 <div id="hinweis" class="hinweis" role="status" aria-live="polite"></div>
 
-<script src="stationen.js?v=26"></script>
-<script src="logik.js?v=26"></script>
-<script src="stempel.js?v=26"></script>
+<script src="stationen.js?v=28"></script>
+<script src="logik.js?v=28"></script>
+<script src="stempel.js?v=28"></script>
 <script>
 (function () {
   const R = window.RALLYE, L = window.Logik;
@@ -266,7 +266,8 @@ select.eingabe { appearance: none; -webkit-appearance: none; background-image: l
     const h = [];
     if (/[!]/.test(d.text + d.antworten.join(''))) h.push('Bitte ohne Ausrufezeichen, die App spricht ruhig.');
     if (/\p{Extended_Pictographic}/u.test([d.name, d.kurz, d.text, ...d.antworten].join(' '))) h.push('Bitte ohne Emojis. Sie passen nicht zur Schrift der App.');
-    if (d.raum && d.etage !== 'Halle' && !/^\d+\s*\/\s*\S+$/.test(d.raum)) h.push('Die Raumnummer bitte wie an der Tür mit Haus davor, zum Beispiel 3/105.');
+    if (d.raum && d.etage !== 'Halle' && /^\d+$/.test(d.raum.trim())) h.push('Die Raumnummer bitte wie an der Tür mit Haus davor, zum Beispiel 3/105.');
+    if (/^[A-ZÄÖÜ]{1,3}$/.test(d.raum.trim())) h.push('Bitte den Ort ausschreiben, zum Beispiel Eingang Hauptgebäude. Besucher kennen die Abkürzungen nicht.');
     if (d.text.length > 180) h.push(`Die Aufgabe ist mit ${d.text.length} Zeichen recht lang für Viertklässler. Gut sind bis etwa 150.`);
     if (d.typ === 'frage') {
       const voll = d.antworten.filter(Boolean);

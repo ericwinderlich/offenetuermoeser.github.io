@@ -63,9 +63,13 @@
   }
 
   // Ort einer Station für Pass und Plakat
+  // Raumnummern beginnen mit einer Ziffer („3/105“) und bekommen „Raum“ davor, Orte wie „Eingang Hauptgebäude“ nicht
+  function raumText(raum) {
+    return /^\d/.test(String(raum || '').trim()) ? `Raum ${raum}` : String(raum || '');
+  }
   function ort(s) {
     if (s.etage === 'Halle') return 'Sporthalle';
-    return s.raum ? `${s.etage} · Raum ${s.raum}` : s.etage;
+    return s.raum ? `${s.etage} · ${raumText(s.raum)}` : s.etage;
   }
 
   // Ein ganzer Satz, wo die Station ist (Hinweis beim Antippen im Pass)
@@ -80,7 +84,7 @@
     const etage = ETAGE_LANG[s.etage] || s.etage;
     const h = haus(s.raum);
     const wo = h ? `in Haus ${h} im ${etage}` : `im ${etage}`;
-    return s.raum ? `${s.name} findest du ${wo}, Raum ${s.raum}.` : `${s.name} findest du ${wo}.`;
+    return s.raum ? `${s.name} findest du ${wo}, ${raumText(s.raum)}.` : `${s.name} findest du ${wo}.`;
   }
 
   const Logik = { DATEN_VERSION, CODE_ZEICHEN, normWort, leseCode, stationZuCode, richtig, leereDaten, migriere, istFertig, ort, wo, haus };

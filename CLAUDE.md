@@ -84,3 +84,4 @@ Entwurf A „Stempelpass“: Laufzettel aus Papier, roter Stempel pro Station.
 27. Beim Lösungswort zählen Zahlwort und Ziffer gleich („drei“ = „3“, null bis zwölf), zusätzlich zu Groß/klein, Leerzeichen und Umlauten.
 28. Mehrere Tabs dürfen sich nie Stempel überschreiben: vor jedem Stempel den Stand aus dem Speicher neu lesen, andere Tabs über das `storage`-Ereignis mitziehen.
 29. Ab 9 Stationen zeigt der Ziel-Bildschirm drei Spalten, damit er am Infostand ohne Scrollen passt. Höchstens 24 Stationen (`npm run check`).
+30. Stationen ohne Raum bekommen einen ausgeschriebenen, kurzen Ort statt einer Nummer (z. B. „Haupteingang“), ohne „Raum“ davor. Keine Abkürzungen wie „HG“. Kurz halten, damit die Ortszeile im Pass einzeilig bleibt.

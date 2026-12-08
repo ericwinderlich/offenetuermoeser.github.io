@@ -84,6 +84,11 @@ describe('Ortsangaben', () => {
   it('als Satz für den Hinweis', () => {
     expect(L.wo(R.stationen[1])).toBe('Musikraum findest du im Erdgeschoss, Raum 012.');
   });
+  it('Orte ohne Raumnummer ohne „Raum“ davor', () => {
+    const st = { name: 'Schulrundgang', etage: 'EG', raum: 'Eingang Hauptgebäude' };
+    expect(L.ort(st)).toBe('EG · Eingang Hauptgebäude');
+    expect(L.wo(st)).toBe('Schulrundgang findest du im Erdgeschoss, Eingang Hauptgebäude.');
+  });
   it('nennt das Haus, wenn der Raum Haus/Raum heißt', () => {
     expect(L.wo({ name: 'Musikraum', etage: '1. OG', raum: '3/105' })).toBe('Musikraum findest du in Haus 3 im 1. Obergeschoss, Raum 3/105.');
     expect(L.haus('3 / 105')).toBe('3');
